@@ -108,7 +108,7 @@ export default function BitacoraShellHeader({
             </span>
             <ChevronRight className="hidden sm:inline w-3.5 h-3.5 text-slate-400 shrink-0" />
             <span className="inline-flex items-center gap-1.5 font-semibold text-slate-900 dark:text-slate-100 truncate">
-              <ActiveIcon className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <ActiveIcon className="w-3.5 h-3.5 text-amber-600 shrink-0" />
               <span className="truncate">{activeItem.label}</span>
             </span>
           </div>
@@ -198,7 +198,7 @@ export default function BitacoraShellHeader({
                 onClick={() => setCurrency(curr)}
                 className={`px-2 py-0.5 rounded-md transition ${
                   currency === curr
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-amber-600 text-white'
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
@@ -244,64 +244,71 @@ export default function BitacoraShellHeader({
         </div>
       </div>
 
-      {/* Slim Matte Project Summary Banner */}
-      <div className="steel-panel-dark rounded-2xl text-white px-5 py-3.5">
+      {/* Blueprint Project Summary Banner */}
+      <div className="steel-panel-dark rounded-2xl text-white px-5 py-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
-              <span>{isEn ? 'ISO 19650 FIELD LOG' : 'BITÁCORA • CAMPO BIM'}</span>
-              <span className="text-slate-600">•</span>
-              <span className="text-slate-400 truncate">
-                {estamparGPS ? (isEn ? 'GPS Stamp ON' : 'Sello GPS Activo') : 'GPS OFF'}
-              </span>
+          <div className="flex items-center gap-3 min-w-0">
+            <img
+              src="/logo-mark.png"
+              alt="JGM ConTech"
+              className="hidden sm:block w-11 h-11 rounded-xl shadow-md shrink-0"
+            />
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                <span>{isEn ? 'ISO 19650 FIELD LOG' : 'BITÁCORA • CAMPO BIM'}</span>
+                <span className="text-slate-500">•</span>
+                <span className="text-blue-200/80 truncate">
+                  {estamparGPS ? (isEn ? 'GPS Stamp ON' : 'Sello GPS Activo') : 'GPS OFF'}
+                </span>
+              </div>
+              <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-white truncate mt-0.5">
+                {proyectoActualInfo.tituloBanner}
+              </h1>
+              <p className="text-xs text-blue-100/75 truncate">
+                {proyectoActualInfo.subtitulo1Label}:{' '}
+                <span className="text-white font-semibold">{proyectoActualInfo.subtitulo1Valor}</span>
+                <span className="mx-2 text-slate-500">·</span>
+                {proyectoActualInfo.subtitulo2Label}:{' '}
+                <span className="text-white font-semibold">{proyectoActualInfo.subtitulo2Valor}</span>
+              </p>
             </div>
-            <h1 className="text-lg sm:text-xl font-bold tracking-tight text-white truncate mt-0.5">
-              {proyectoActualInfo.tituloBanner}
-            </h1>
-            <p className="text-xs text-slate-400 truncate">
-              {proyectoActualInfo.subtitulo1Label}:{' '}
-              <span className="text-slate-200 font-medium">{proyectoActualInfo.subtitulo1Valor}</span>
-              <span className="mx-2 text-slate-600">·</span>
-              {proyectoActualInfo.subtitulo2Label}:{' '}
-              <span className="text-slate-200 font-medium">{proyectoActualInfo.subtitulo2Valor}</span>
-            </p>
           </div>
 
-          {/* 3 Clean Minimalist Telemetry Readouts */}
+          {/* 3 Clean Blueprint Telemetry Readouts */}
           <div className="grid grid-cols-3 gap-2.5 shrink-0">
-            <div className="bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-center min-w-[92px]">
-              <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+            <div className="bg-white/[0.06] border border-white/15 rounded-xl px-3.5 py-2 text-center min-w-[92px]">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-blue-200/80">
                 {isEn ? 'Logs' : 'Registros'}
               </div>
-              <div className="text-lg font-bold font-mono text-white tabular-nums mt-0.5">
+              <div className="text-lg font-extrabold font-mono text-white tabular-nums mt-0.5">
                 {totalRegistros}
               </div>
-              <div className="text-[10px] text-emerald-400 font-medium">
+              <div className="text-[10px] text-amber-400 font-semibold">
                 +{hoyRegistros} {isEn ? 'today' : 'hoy'}
               </div>
             </div>
 
-            <div className="bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-center min-w-[92px]">
-              <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400 flex items-center justify-center gap-1">
+            <div className="bg-white/[0.06] border border-white/15 rounded-xl px-3.5 py-2 text-center min-w-[92px]">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-blue-200/80 flex items-center justify-center gap-1">
                 <Camera className="w-3 h-3 text-sky-400" />
                 {isEn ? 'Photos' : 'Fotos GPS'}
               </div>
-              <div className="text-lg font-bold font-mono text-sky-400 tabular-nums mt-0.5">
+              <div className="text-lg font-extrabold font-mono text-sky-300 tabular-nums mt-0.5">
                 {totalFotos}
               </div>
-              <div className="text-[10px] text-slate-400 font-medium">
+              <div className="text-[10px] text-blue-200/70 font-medium">
                 {isEn ? 'Verified' : 'Evidencia'}
               </div>
             </div>
 
-            <div className="bg-emerald-500/10 border border-emerald-400/25 rounded-xl px-3.5 py-2 text-center min-w-[96px]">
-              <div className="text-[10px] font-medium uppercase tracking-wider text-emerald-300/90">
+            <div className="bg-amber-500/15 border border-amber-400/35 rounded-xl px-3.5 py-2 text-center min-w-[96px]">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-amber-200">
                 {isEn ? 'Active WBS' : 'Frentes WBS'}
               </div>
-              <div className="text-lg font-bold font-mono text-emerald-400 tabular-nums mt-0.5">
+              <div className="text-lg font-extrabold font-mono text-amber-300 tabular-nums mt-0.5">
                 {wbsActivasCount}/{totalCatalogoCount}
               </div>
-              <div className="text-[10px] text-emerald-300/80 font-medium">
+              <div className="text-[10px] text-amber-200/85 font-medium">
                 {isEn ? 'In progress' : 'En curso'}
               </div>
             </div>
