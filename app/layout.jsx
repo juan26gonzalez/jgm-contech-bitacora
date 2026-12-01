@@ -2,29 +2,30 @@ import './globals.css';
 import Providers from '../components/Providers';
 
 export const metadata = {
-  title: 'JGM ConTech | Bitácora de Obra & Field Ops',
-  description: 'Control de Obra, Calidad y Captura en Campo ISO 19650 • Conectado a Supabase y BIM 4D/5D',
+  title: 'JGM ConTech | Bitácora de Campo',
+  description: 'Control de Obra, Calidad NSR-10 y Captura en Campo ISO 19650 • Conectado a Supabase y BIM 4D/5D',
   manifest: '/manifest.json',
   icons: {
     icon: [
-      { url: '/favicon.png', sizes: '32x32', type: 'image/png' },
-      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon.svg?v=3', type: 'image/svg+xml' },
+      { url: '/favicon.png?v=3', sizes: '64x64', type: 'image/png' },
+      { url: '/icon-192.png?v=3', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png?v=3', sizes: '512x512', type: 'image/png' },
     ],
+    shortcut: [{ url: '/favicon.png?v=3', type: 'image/png' }],
     apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+      { url: '/apple-touch-icon.png?v=3', sizes: '180x180', type: 'image/png' },
     ],
   },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'JGM ConTech',
+    title: 'JGM Bitácora',
   },
 };
 
 export const viewport = {
-  themeColor: '#0f172a',
+  themeColor: '#0B1F3A',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,

@@ -1,12 +1,12 @@
 {
-  "name": "JGM ConTech - Bitácora de Obra",
-  "short_name": "JGM ConTech",
+  "name": "JGM ConTech | Bitácora de Campo",
+  "short_name": "JGM Bitácora",
   "description": "Bitácora Cloud de Captura en Campo • JGM ConTech Platform • Conectado a Supabase y BIM 5D/4D",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#cbd5e1",
-  "theme_color": "#0f172a",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
   "icons": [
     {
       "src": "/icon-192.png",
