@@ -4,6 +4,7 @@ import React from 'react';
 import {
   ArrowUpRight,
   Building2,
+  ClipboardCheck,
   FolderKanban,
   Globe,
   Layers,
@@ -16,6 +17,8 @@ import { DEMO_SHOWCASE_PROJECT_ID, PROYECTO_DEMO_CONFIG } from '../lib/demoField
 
 const GERENCIA_APP_URL =
   process.env.NEXT_PUBLIC_GERENCIA_APP_URL || 'https://jagm2000-jgmcontech.vercel.app/';
+const ACTAS_APP_URL =
+  process.env.NEXT_PUBLIC_ACTAS_APP_URL || 'https://jagm2000-jgmcontech-actas-vecindad.vercel.app/';
 
 export default function BitacoraSidebar({
   activeTab,
@@ -171,22 +174,39 @@ export default function BitacoraSidebar({
         ))}
       </nav>
 
-      {/* Footer Cross-App Link & Standards */}
-      <div className="mt-3 pt-3 border-t border-slate-200/80 space-y-2.5">
-        <a
-          href={GERENCIA_APP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-700 text-xs font-semibold transition-colors"
-        >
-          <span className="flex items-center gap-2 min-w-0">
-            <Building2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span className="truncate">
-              {isEn ? 'BIM 5D Mgmt App' : 'App Gerencia BIM'}
+      {/* Footer Cross-App Links & Standards */}
+      <div className="mt-3 pt-3 border-t border-slate-200/80 space-y-2">
+        <div className="space-y-1.5">
+          <a
+            href={GERENCIA_APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-emerald-50/70 border border-slate-200/80 text-slate-700 text-xs font-semibold transition-colors"
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <Building2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <span className="truncate">
+                {isEn ? 'BIM 5D Mgmt App' : 'App Gerencia BIM'}
+              </span>
             </span>
-          </span>
-          <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-        </a>
+            <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          </a>
+
+          <a
+            href={ACTAS_APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 text-slate-700 text-xs font-semibold transition-colors"
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <ClipboardCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+              <span className="truncate">
+                {isEn ? 'Actas Inspection App' : 'Actas de Vecindad'}
+              </span>
+            </span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          </a>
+        </div>
 
         <div className="flex items-center justify-between px-1 text-[10px] font-medium text-slate-400">
           <span className="inline-flex items-center gap-1">

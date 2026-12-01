@@ -2,7 +2,7 @@ import './globals.css';
 import Providers from '../components/Providers';
 
 export const metadata = {
-  title: 'JGM ConTech | Bitácora de Campo',
+  title: 'JGM · Bitácora',
   description: 'Control de Obra, Calidad NSR-10 y Captura en Campo ISO 19650 • Conectado a Supabase y BIM 4D/5D',
   manifest: '/manifest.json',
   icons: {

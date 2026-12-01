@@ -22,6 +22,8 @@ import { useAppPreferences } from '../lib/i18n';
 
 const GERENCIA_APP_URL =
   process.env.NEXT_PUBLIC_GERENCIA_APP_URL || 'https://jagm2000-jgmcontech.vercel.app';
+const ACTAS_APP_URL =
+  process.env.NEXT_PUBLIC_ACTAS_APP_URL || 'https://jagm2000-jgmcontech-actas-vecindad.vercel.app';
 
 export default function LoginGateBitacora({
   onLogin,
@@ -354,20 +356,31 @@ export default function LoginGateBitacora({
             </form>
           )}
 
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+          <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
             <span className="inline-flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
               ISO 19650 · Supabase RLS
             </span>
-            <a
-              href={GERENCIA_APP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-bold text-[#0B1F3A] hover:text-amber-700 transition-colors shrink-0 ml-2"
-            >
-              <Building2 className="w-3.5 h-3.5" />
-              <span>{isEn ? 'BIM 5D App' : 'Gerencia BIM'}</span>
-            </a>
+            <div className="inline-flex items-center gap-3 shrink-0">
+              <a
+                href={GERENCIA_APP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-bold text-[#0B1F3A] hover:text-emerald-700 transition-colors"
+              >
+                <Building2 className="w-3.5 h-3.5 text-emerald-600" />
+                <span>{isEn ? 'BIM 5D' : 'Gerencia BIM'}</span>
+              </a>
+              <a
+                href={ACTAS_APP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-bold text-[#0B1F3A] hover:text-blue-700 transition-colors"
+              >
+                <ClipboardCheck className="w-3.5 h-3.5 text-blue-600" />
+                <span>{isEn ? 'Site Acts' : 'Actas'}</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
