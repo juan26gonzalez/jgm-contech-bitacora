@@ -163,6 +163,22 @@ export default function LoginGateBitacora({
                   </div>
                 </div>
               </div>
+
+              <div className="flex items-start gap-3">
+                <span className="p-1.5 rounded-lg bg-amber-950/90 border border-amber-400/30 text-amber-300 shrink-0">
+                  <Building2 className="w-4 h-4" />
+                </span>
+                <div>
+                  <div className="text-xs font-bold text-white">
+                    {isEn ? 'Warehouse, Procurement & Supplier Control' : 'Control de Almacén, Compras y Proveedores'}
+                  </div>
+                  <div className="text-[11px] text-blue-200/75">
+                    {isEn
+                      ? 'Purchase orders, site inventory tracking, scheduling & progress reports.'
+                      : 'Órdenes de compra, inventario en terreno, programación e informes.'}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
