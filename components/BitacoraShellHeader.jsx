@@ -45,6 +45,7 @@ export default function BitacoraShellHeader({
   onToggleSidebarDesktop,
 }) {
   const [guideOpen, setGuideOpen] = useState(false);
+  const [tourStepIdx, setTourStepIdx] = useState(0);
   const {
     lang,
     setLang,
@@ -149,7 +150,14 @@ export default function BitacoraShellHeader({
 
           <button
             type="button"
-            onClick={() => setGuideOpen((v) => !v)}
+            onClick={() => {
+              const nextOpen = !guideOpen;
+              setGuideOpen(nextOpen);
+              if (nextOpen) {
+                setTourStepIdx(0);
+                onChangeTab?.('bitacora');
+              }
+            }}
             className={`inline-flex items-center gap-1.5 border text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors ${
               guideOpen
                 ? 'bg-amber-600 border-amber-600 text-white'
@@ -157,7 +165,7 @@ export default function BitacoraShellHeader({
             }`}
           >
             <Sparkles className="w-3 h-3" />
-            <span>{isEn ? 'Quick Guide' : 'Guía Técnica'}</span>
+            <span>{isEn ? 'Guided Tour (5)' : 'Tour Guiado (5 pasos)'}</span>
           </button>
 
           <a
@@ -333,94 +341,148 @@ export default function BitacoraShellHeader({
         </div>
       </div>
 
-      {/* Collapsible Interactive Field Technical Guide */}
-      {guideOpen && (
-        <div className="rounded-2xl border border-amber-200/90 bg-white dark:bg-slate-900/90 dark:border-amber-800/60 p-4 shadow-sm space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
-              <span className="text-xs font-extrabold text-slate-900 dark:text-white">
-                {isEn
-                  ? 'Field Log Workflow — Jump directly to any technical module'
-                  : 'Guía Técnica de Campo — Navega directo a cada módulo operativo'}
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setGuideOpen(false)}
-              className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
-              aria-label="Cerrar guía"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-            {[
-              {
-                step: '01',
-                tab: 'bitacora',
-                title: isEn ? 'Daily Log & Voice AI' : 'Bitácora & Copiloto Voz',
-                desc: isEn
-                  ? 'Dictate or capture progress entries with GPS stamp, photos and PDF export.'
-                  : 'Dicta o registra avances diarios por frente WBS con sello GPS e informe PDF.',
-              },
-              {
-                step: '02',
-                tab: 'cantidades',
-                title: isEn ? 'Contract vs. Executed Qty' : 'Cantidades & Obra Ejecutada',
-                desc: isEn
-                  ? 'Audit executed vs. contracted quantities live across active work fronts.'
-                  : 'Compara cantidades ejecutadas vs. contractuales por capítulo en tiempo real.',
-              },
-              {
-                step: '03',
-                tab: 'planos',
-                title: isEn ? '6 Vector SVG CAD Sheets' : 'Planos CAD SVG & IFC',
-                desc: isEn
-                  ? 'Inspect architectural & structural rebar drawings synced with the 3D BIM model.'
-                  : 'Visualiza 6 planos constructivos interactivos con despiece de acero NSR-10.',
-              },
-              {
-                step: '04',
-                tab: 'calidad',
-                title: isEn ? 'NSR-10 Concrete QA' : 'Calidad & Cilindros NSR-10',
-                desc: isEn
-                  ? 'Review cylinder break tests, slump logs, mixers and site warehouse inventory.'
-                  : 'Controla rotura de cilindros, mixers, almacén de insumos y proveedores.',
-              },
-            ].map((item) => {
-              const isCurr = activeTab === item.tab;
-              return (
+      {/* Interactive Sequential Field Guided Tour */}
+      {guideOpen && (() => {
+        const steps = [
+          {
+            num: 1,
+            tab: 'bitacora',
+            title: isEn ? 'Daily Site Capture & Voice AI Copilot' : 'Bitácora Diaria & Copiloto por Voz IA',
+            what: isEn
+              ? 'Engineers dictate or pick WBS activities in field, calculate dimensions (L x W x H), attach GPS-stamped photos and export PDF reports.'
+              : 'Registra o dicta con voz avances diarios por frente WBS, calcula áreas/volúmenes con GPS y genera el Informe Oficial PDF al instante.',
+            tryIt: isEn
+              ? "Click a voice example pill like '4.5 m³ zapatas' or click any row's 'Ver Foto' / 'Informe PDF' button below."
+              : "Pulsa un ejemplo rápido del Copiloto Voz o haz clic en 'Ver Foto' / 'Informe PDF' para probar el reporte.",
+          },
+          {
+            num: 2,
+            tab: 'cantidades',
+            title: isEn ? 'Contract vs. Executed Quantities Variance' : 'Comparativa de Cantidades: Contratado vs. Ejecutado',
+            what: isEn
+              ? 'Every field entry automatically rolls up into chapter totals so site leadership catches over-runs or under-billed work early.'
+              : 'Cada registro de bitácora suma automáticamente contra las cantidades contratadas, alertando mayores cantidades de obra.',
+            tryIt: isEn
+              ? 'Check percentage bars across chapters and see which WBS fronts are active vs. pending completion.'
+              : 'Revisa las barras de cumplimiento por capítulo y qué frentes están al día o en sobrecosto físico.',
+          },
+          {
+            num: 3,
+            tab: 'cronograma',
+            title: isEn ? '4D Construction Schedule & Milestones' : 'Cronograma 4D & Seguimiento de Plazo',
+            what: isEn
+              ? 'Maps WBS activities to time phases so site engineers align field logs directly with the master schedule.'
+              : 'Vincula la bitácora diaria con las fases de programación temporal para vigilar atrasos en ruta crítica.',
+            tryIt: isEn
+              ? 'Inspect the active timeline bars and scheduled phase durations.'
+              : 'Inspecciona la línea de tiempo por frentes de trabajo y duraciones planificadas.',
+          },
+          {
+            num: 4,
+            tab: 'planos',
+            title: isEn ? 'Parametric Vector CAD Sheets (SVG) & Steel' : 'Planos Constructivos CAD (SVG) & Despiece Acero',
+            what: isEn
+              ? 'Renders crisp architectural & structural rebar drawings (NSR-10) directly in the browser, 1:1 synced with the 3D model.'
+              : 'Visualiza 6 planos arquitectónicos y de despiece estructural NSR-10 en SVG de alta precisión sin abrir AutoCAD.',
+            tryIt: isEn
+              ? 'Switch between architectural/structural sheets and zoom into beam/column rebar details.'
+              : 'Alterna entre los planos arquitectónicos y estructurales y haz zoom sobre el detalle de acero.',
+          },
+          {
+            num: 5,
+            tab: 'calidad',
+            title: isEn ? 'Concrete Cylinder QA (NSR-10) & Logistics' : 'Calidad & Cilindros NSR-10, Mixers y Almacén',
+            what: isEn
+              ? 'Tracks 7/14/28-day concrete cylinder break tests against f’c targets plus mixer dispatches and site warehouse inventory.'
+              : 'Audita ensayos de resistencia f’c a 7/14/28 días, remisiones de mixer y control de entradas/salidas en almacén.',
+            tryIt: isEn
+              ? "Review cylinder break % compliance and click 'Next/Finish' or explore 'Almacén & Pañol' in the left sidebar."
+              : "Revisa las gráficas de cumplimiento f'c y explora también Mixers y Almacén en el menú izquierdo.",
+          },
+        ];
+        const curr = steps[tourStepIdx] || steps[0];
+        const jumpTo = (idx) => {
+          setTourStepIdx(idx);
+          onChangeTab?.(steps[idx].tab);
+        };
+        return (
+          <div className="rounded-2xl border border-amber-300 bg-white dark:bg-slate-900/95 dark:border-amber-800/70 p-4 shadow-md space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-black uppercase tracking-wider">
+                  {isEn ? `Step ${curr.num} / ${steps.length}` : `Paso ${curr.num} de ${steps.length}`}
+                </span>
+                <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                  {curr.title}
+                </span>
+              </div>
+              <div className="flex items-center gap-1">
+                {steps.map((s, idx) => (
+                  <button
+                    key={s.num}
+                    type="button"
+                    onClick={() => jumpTo(idx)}
+                    title={s.title}
+                    className={`w-6 h-6 rounded-full text-[10px] font-black transition-all ${
+                      idx === tourStepIdx
+                        ? 'bg-amber-600 text-white scale-105 shadow-xs'
+                        : activeTab === s.tab
+                        ? 'bg-amber-100 text-amber-800 border border-amber-300'
+                        : 'bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+                    }`}
+                  >
+                    {s.num}
+                  </button>
+                ))}
                 <button
-                  key={item.step}
                   type="button"
-                  onClick={() => onChangeTab?.(item.tab)}
-                  className={`text-left rounded-xl border p-3 transition-all hover:shadow-xs ${
-                    isCurr
-                      ? 'bg-amber-50/90 border-amber-400 dark:bg-amber-950/40'
-                      : 'bg-slate-50/70 border-slate-200 hover:border-amber-300 dark:bg-slate-800/50 dark:border-slate-700'
-                  }`}
+                  onClick={() => setGuideOpen(false)}
+                  className="ml-1 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                  aria-label="Cerrar guía"
                 >
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
-                      {isEn ? `Step ${item.step}` : `Paso ${item.step}`}
-                    </span>
-                    <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400">
-                      {isCurr ? (isEn ? 'Active' : 'Activo') : isEn ? 'Go →' : 'Ir →'}
-                    </span>
-                  </div>
-                  <div className="font-bold text-slate-900 dark:text-white leading-snug">
-                    {item.title}
-                  </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-snug">
-                    {item.desc}
-                  </p>
+                  <X className="w-3.5 h-3.5" />
                 </button>
-              );
-            })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center text-xs">
+              <div className="md:col-span-8 space-y-1">
+                <p className="text-slate-700 dark:text-slate-200 leading-relaxed">{curr.what}</p>
+                <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-400">
+                  👉 {isEn ? 'What to try here:' : 'Qué probar ahora:'} {curr.tryIt}
+                </p>
+              </div>
+              <div className="md:col-span-4 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  disabled={tourStepIdx === 0}
+                  onClick={() => jumpTo(Math.max(0, tourStepIdx - 1))}
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-700 dark:border-slate-700 dark:text-slate-200 font-bold text-[11px] disabled:opacity-40 hover:bg-slate-50"
+                >
+                  ← {isEn ? 'Back' : 'Anterior'}
+                </button>
+                {tourStepIdx < steps.length - 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => jumpTo(tourStepIdx + 1)}
+                    className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-[11px] shadow-xs"
+                  >
+                    {isEn ? 'Next Step →' : 'Siguiente paso →'}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setGuideOpen(false)}
+                    className="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-[11px]"
+                  >
+                    {isEn ? 'Finish Tour ✓' : 'Finalizar Tour ✓'}
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </header>
   );
 }
