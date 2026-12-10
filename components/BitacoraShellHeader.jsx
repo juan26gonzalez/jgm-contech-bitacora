@@ -165,7 +165,7 @@ export default function BitacoraShellHeader({
             }`}
           >
             <Sparkles className="w-3 h-3" />
-            <span>{isEn ? 'Guided Tour (5)' : 'Tour Guiado (5 pasos)'}</span>
+            <span>{isEn ? 'Guided Tour (8)' : 'Tour Guiado (8 pasos)'}</span>
           </button>
 
           <a
@@ -391,13 +391,46 @@ export default function BitacoraShellHeader({
           {
             num: 5,
             tab: 'calidad',
-            title: isEn ? 'Concrete Cylinder QA (NSR-10) & Logistics' : 'Calidad & Cilindros NSR-10, Mixers y Almacén',
+            title: isEn ? 'Concrete Cylinder QA (NSR-10)' : 'Calidad & Cilindros de Concreto NSR-10',
             what: isEn
-              ? 'Tracks 7/14/28-day concrete cylinder break tests against f’c targets plus mixer dispatches and site warehouse inventory.'
-              : 'Audita ensayos de resistencia f’c a 7/14/28 días, remisiones de mixer y control de entradas/salidas en almacén.',
+              ? "Tracks 7/14/28-day concrete cylinder break tests against design f'c strength targets to guarantee structural compliance."
+              : "Audita ensayos de resistencia a compresión f'c a 7, 14 y 28 días, garantizando trazabilidad y cumplimiento normativo NSR-10.",
             tryIt: isEn
-              ? "Review cylinder break % compliance and click 'Next/Finish' or explore 'Almacén & Pañol' in the left sidebar."
-              : "Revisa las gráficas de cumplimiento f'c y explora también Mixers y Almacén en el menú izquierdo.",
+              ? "Review cylinder break % compliance and specimen traceability charts below."
+              : "Revisa las gráficas de cumplimiento f'c y resultados por muestra de concreto.",
+          },
+          {
+            num: 6,
+            tab: 'mixers',
+            title: isEn ? 'Ready-Mix Concrete Dispatch & Slump' : 'Mixers & Remisiones de Concreto Premezclado',
+            what: isEn
+              ? 'Controls concrete truck dispatches, m³ poured vs. ordered, slump tests and batch timestamps to prevent waste on site.'
+              : 'Controla despachos de ollas mixer, volumen m³ recibido vs. pedido, asentamiento (Slump) y tiempos en obra.',
+            tryIt: isEn
+              ? 'Check verified mixer dispatches and rejection/slump alerts per pouring element.'
+              : 'Inspecciona las remisiones de premezclado y validación técnica por elemento fundido.',
+          },
+          {
+            num: 7,
+            tab: 'almacen',
+            title: isEn ? 'Site Warehouse, Inventory & Suppliers' : 'Almacén & Pañol, Compras y Proveedores',
+            what: isEn
+              ? 'Monitors site stock (rebar, cement, tools), warehouse inflows/outflows and supplier purchase logs under full custody.'
+              : 'Controla entradas/salidas de materiales, herramientas en préstamo (pañol) y trazabilidad de proveedores.',
+            tryIt: isEn
+              ? 'Inspect current warehouse stock levels and active site material dispatches.'
+              : 'Revisa inventarios actuales en bodega, movimientos y control de entregas a cuadrillas.',
+          },
+          {
+            num: 8,
+            tab: 'sst',
+            title: isEn ? 'Field Safety HSE / SST Compliance' : 'Seguridad Industrial & SST (HSEQ) en Campo',
+            what: isEn
+              ? 'Documents daily safety briefings, PPE checks, work-at-height permits and incident zero-risk logs before site shifts start.'
+              : 'Registra charlas diarias, entrega de EPP, permisos de trabajo en alturas y checklists preventivos SST.',
+            tryIt: isEn
+              ? 'Check active PPE/safety checklists and wrap up the complete field walkthrough.'
+              : 'Inspecciona los registros preventivos HSEQ y finaliza tu recorrido por toda la suite de campo.',
           },
         ];
         const curr = steps[tourStepIdx] || steps[0];
