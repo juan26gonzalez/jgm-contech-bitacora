@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Building2,
   Camera,
@@ -12,9 +12,11 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   RefreshCw,
+  Sparkles,
   Sun,
   User,
   WifiOff,
+  X,
 } from 'lucide-react';
 import { useAppPreferences } from '../lib/i18n';
 import { findBitacoraActiveMeta } from '../lib/bitacoraNavigation';
@@ -24,6 +26,7 @@ const GERENCIA_APP_URL =
 
 export default function BitacoraShellHeader({
   activeTab,
+  onChangeTab,
   isDemo,
   proyectoActualInfo,
   userEmail,
@@ -41,6 +44,7 @@ export default function BitacoraShellHeader({
   sidebarCollapsed = false,
   onToggleSidebarDesktop,
 }) {
+  const [guideOpen, setGuideOpen] = useState(false);
   const {
     lang,
     setLang,
@@ -142,6 +146,19 @@ export default function BitacoraShellHeader({
               <span>{offlineQueueCount}</span>
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={() => setGuideOpen((v) => !v)}
+            className={`inline-flex items-center gap-1.5 border text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors ${
+              guideOpen
+                ? 'bg-amber-600 border-amber-600 text-white'
+                : 'bg-white hover:bg-amber-50 border-slate-200 text-amber-700'
+            }`}
+          >
+            <Sparkles className="w-3 h-3" />
+            <span>{isEn ? 'Quick Guide' : 'Guía Técnica'}</span>
+          </button>
 
           <a
             href={GERENCIA_APP_URL}
@@ -315,6 +332,95 @@ export default function BitacoraShellHeader({
           </div>
         </div>
       </div>
+
+      {/* Collapsible Interactive Field Technical Guide */}
+      {guideOpen && (
+        <div className="rounded-2xl border border-amber-200/90 bg-white dark:bg-slate-900/90 dark:border-amber-800/60 p-4 shadow-sm space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
+              <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                {isEn
+                  ? 'Field Log Workflow — Jump directly to any technical module'
+                  : 'Guía Técnica de Campo — Navega directo a cada módulo operativo'}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setGuideOpen(false)}
+              className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+              aria-label="Cerrar guía"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            {[
+              {
+                step: '01',
+                tab: 'bitacora',
+                title: isEn ? 'Daily Log & Voice AI' : 'Bitácora & Copiloto Voz',
+                desc: isEn
+                  ? 'Dictate or capture progress entries with GPS stamp, photos and PDF export.'
+                  : 'Dicta o registra avances diarios por frente WBS con sello GPS e informe PDF.',
+              },
+              {
+                step: '02',
+                tab: 'cantidades',
+                title: isEn ? 'Contract vs. Executed Qty' : 'Cantidades & Obra Ejecutada',
+                desc: isEn
+                  ? 'Audit executed vs. contracted quantities live across active work fronts.'
+                  : 'Compara cantidades ejecutadas vs. contractuales por capítulo en tiempo real.',
+              },
+              {
+                step: '03',
+                tab: 'planos',
+                title: isEn ? '6 Vector SVG CAD Sheets' : 'Planos CAD SVG & IFC',
+                desc: isEn
+                  ? 'Inspect architectural & structural rebar drawings synced with the 3D BIM model.'
+                  : 'Visualiza 6 planos constructivos interactivos con despiece de acero NSR-10.',
+              },
+              {
+                step: '04',
+                tab: 'calidad',
+                title: isEn ? 'NSR-10 Concrete QA' : 'Calidad & Cilindros NSR-10',
+                desc: isEn
+                  ? 'Review cylinder break tests, slump logs, mixers and site warehouse inventory.'
+                  : 'Controla rotura de cilindros, mixers, almacén de insumos y proveedores.',
+              },
+            ].map((item) => {
+              const isCurr = activeTab === item.tab;
+              return (
+                <button
+                  key={item.step}
+                  type="button"
+                  onClick={() => onChangeTab?.(item.tab)}
+                  className={`text-left rounded-xl border p-3 transition-all hover:shadow-xs ${
+                    isCurr
+                      ? 'bg-amber-50/90 border-amber-400 dark:bg-amber-950/40'
+                      : 'bg-slate-50/70 border-slate-200 hover:border-amber-300 dark:bg-slate-800/50 dark:border-slate-700'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                      {isEn ? `Step ${item.step}` : `Paso ${item.step}`}
+                    </span>
+                    <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400">
+                      {isCurr ? (isEn ? 'Active' : 'Activo') : isEn ? 'Go →' : 'Ir →'}
+                    </span>
+                  </div>
+                  <div className="font-bold text-slate-900 dark:text-white leading-snug">
+                    {item.title}
+                  </div>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-snug">
+                    {item.desc}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </header>
   );
 }
