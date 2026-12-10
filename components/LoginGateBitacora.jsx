@@ -16,6 +16,7 @@ import {
   Mail,
   Play,
   ShieldCheck,
+  Sparkles,
   WifiOff,
 } from 'lucide-react';
 import { useAppPreferences } from '../lib/i18n';
@@ -38,6 +39,7 @@ export default function LoginGateBitacora({
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showCorporateForm, setShowCorporateForm] = useState(cloudConfigured);
+  const [showTour, setShowTour] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -255,6 +257,69 @@ export default function LoginGateBitacora({
                 ? '2-Storey RC Frame + Balcony showcase: field logs, NSR-10 QA, 6 BIM/Rebar sheets & 4D schedule.'
                 : 'Proyecto Pórtico 2 Niveles + Balcón: bitácora, cilindros NSR-10, 6 planos c/ acero y cronograma 4D.'}
             </p>
+          </div>
+
+          {/* 30-Second Quick Tour */}
+          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setShowTour((v) => !v)}
+              className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-slate-100/80 transition-colors"
+            >
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#0B1F3A]">
+                <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                {isEn ? 'New here? 30-second tour' : '¿Nuevo aquí? Tour de 30 seg'}
+              </span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-slate-400 transition-transform ${
+                  showTour ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {showTour && (
+              <div className="px-3.5 pb-3 pt-1 border-t border-slate-200/80 space-y-2 text-[11px] text-slate-600">
+                <div className="flex items-start gap-2">
+                  <span className="w-4 h-4 rounded-full bg-amber-600 text-white text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
+                    1
+                  </span>
+                  <p className="leading-snug">
+                    <strong className="text-slate-900">
+                      {isEn ? 'Launch Interactive Demo:' : 'Abre el Demo Interactivo:'}
+                    </strong>{' '}
+                    {isEn
+                      ? 'Click above to open the 2-storey RC frame showcase without creating an account.'
+                      : 'Pulsa arriba para explorar el proyecto Pórtico 2 Niveles sin registrarte.'}
+                  </p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="w-4 h-4 rounded-full bg-amber-600 text-white text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
+                    2
+                  </span>
+                  <p className="leading-snug">
+                    <strong className="text-slate-900">
+                      {isEn ? 'Track logs, stores & NSR-10 QA:' : 'Audita bitácora, almacén y NSR-10:'}
+                    </strong>{' '}
+                    {isEn
+                      ? 'Inspect daily WBS field notes, supplier inventory, and concrete cylinder break tests.'
+                      : 'Revisa registros diarios WBS, control de almacén/proveedores y ensayos de concreto.'}
+                  </p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="w-4 h-4 rounded-full bg-amber-600 text-white text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
+                    3
+                  </span>
+                  <p className="leading-snug">
+                    <strong className="text-slate-900">
+                      {isEn ? 'Browse 6 SVG CAD sheets:' : 'Consulta 6 planos CAD con acero:'}
+                    </strong>{' '}
+                    {isEn
+                      ? 'Verify interactive rebar detailing and 4D schedule links ready for site export.'
+                      : 'Navega despieces estructurales interactivos y exporta actas técnicas de obra.'}
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
 
           {!cloudConfigured && (
