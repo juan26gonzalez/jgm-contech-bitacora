@@ -41,26 +41,26 @@ export default function BitacoraSidebar({
   };
 
   const content = (
-    <div className="sidebar-shell flex flex-col h-full bg-white border-r border-slate-200 px-3.5 py-4 select-none">
+    <div className="sidebar-shell flex flex-col h-full bg-white border-r border-zinc-200 px-3.5 py-4 select-none">
       {/* Compact Brand Header */}
-      <div className="flex items-center justify-between gap-2 pb-3.5 mb-3 border-b border-slate-200/80">
+      <div className="flex items-center justify-between gap-2 pb-3.5 mb-3 border-b border-zinc-200/80">
         <div className="flex items-center gap-2.5 min-w-0">
           <img
             src="/logo-mark.png"
             alt="JGM ConTech"
-            className="w-9 h-9 rounded-xl shadow-sm shrink-0 object-cover"
+            className="w-9 h-9 rounded-xl border border-black/10 shrink-0 object-cover"
           />
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-sm font-extrabold tracking-tight text-slate-900 truncate">
-                JGM ConTech
+              <span className="text-[13px] font-bold tracking-[0.04em] uppercase text-zinc-950 truncate">
+                JGM CONTECH
               </span>
-              <span className="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">
+              <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-700 border border-amber-500/25">
                 {isEn ? 'FIELD' : 'CAMPO'}
               </span>
             </div>
-            <div className="text-[10px] font-medium text-slate-500 truncate">
-              {isEn ? 'Digital Field Log' : 'Bitácora de Obra'}
+            <div className="text-[10.5px] font-medium text-zinc-500 truncate">
+              {isEn ? 'Digital Field Log' : 'Bitácora de Campo'}
             </div>
           </div>
         </div>
@@ -77,19 +77,20 @@ export default function BitacoraSidebar({
       </div>
 
       {/* Active Site Switcher */}
-      <div className="mb-3 pb-3 border-b border-slate-200/80 space-y-1.5">
-        <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 px-0.5">
+      <div className="mb-3 pb-3 border-b border-zinc-200/80 space-y-1.5">
+        <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-400 px-0.5">
           <FolderKanban className="w-3 h-3 shrink-0" />
           <span>{isEn ? 'Active Site' : 'Obra en Curso'}</span>
         </div>
 
         {isDemo || proyectoActivo === DEMO_SHOWCASE_PROJECT_ID ? (
-          <div className="rounded-xl bg-amber-50/70 border border-amber-200/80 px-2.5 py-2">
-            <div className="flex items-start gap-1.5 text-xs font-semibold text-slate-900 leading-snug">
-              <Building2 className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+          <div className="rounded-xl bg-zinc-50 border border-zinc-200 px-2.5 py-2 relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1 bg-amber-500" />
+            <div className="flex items-start gap-1.5 text-xs font-semibold text-zinc-900 leading-snug pl-1">
+              <Building2 className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
               <span>{PROYECTO_DEMO_CONFIG.nombre}</span>
             </div>
-            <div className="text-[10px] text-slate-500 mt-0.5 truncate pl-5">
+            <div className="text-[10px] text-zinc-500 mt-0.5 truncate pl-6">
               {isEn ? 'Read-only showcase' : 'Showcase interactivo'}
             </div>
           </div>
@@ -175,42 +176,42 @@ export default function BitacoraSidebar({
       </nav>
 
       {/* Footer Cross-App Links & Standards */}
-      <div className="mt-3 pt-3 border-t border-slate-200/80 space-y-2">
+      <div className="mt-3 pt-3 border-t border-zinc-200/80 space-y-2">
         <div className="space-y-1.5">
           <a
             href={GERENCIA_APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-emerald-50/70 border border-slate-200/80 text-slate-700 text-xs font-semibold transition-colors"
+            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-zinc-50 hover:bg-zinc-100 border border-zinc-200/80 text-zinc-700 text-xs font-medium transition-colors"
           >
             <span className="flex items-center gap-2 min-w-0">
-              <Building2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <Building2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
               <span className="truncate">
                 {isEn ? 'BIM 5D Mgmt App' : 'App Gerencia BIM'}
               </span>
             </span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
           </a>
 
           <a
             href={ACTAS_APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 text-slate-700 text-xs font-semibold transition-colors"
+            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-zinc-50 hover:bg-zinc-100 border border-zinc-200/80 text-zinc-700 text-xs font-medium transition-colors"
           >
             <span className="flex items-center gap-2 min-w-0">
-              <ClipboardCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+              <ClipboardCheck className="w-3.5 h-3.5 text-sky-500 shrink-0" />
               <span className="truncate">
                 {isEn ? 'Actas Inspection App' : 'Actas de Vecindad'}
               </span>
             </span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
           </a>
         </div>
 
-        <div className="flex items-center justify-between px-1 text-[10px] font-medium text-slate-400">
+        <div className="flex items-center justify-between px-1 text-[10px] font-medium text-zinc-400">
           <span className="inline-flex items-center gap-1">
-            <ShieldCheck className="w-3 h-3 text-emerald-600" />
+            <ShieldCheck className="w-3 h-3 text-amber-500" />
             FIELD OPS
           </span>
           <span className="inline-flex items-center gap-1">

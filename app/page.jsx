@@ -1024,10 +1024,10 @@ export default function Home() {
   // ===========================================================================
   if (loadingAuth) {
     return (
-      <div className="flex h-screen items-center justify-center bg-slate-900 text-white">
+      <div className="flex h-screen items-center justify-center bg-[#0A0A0A] text-white">
         <div className="flex items-center gap-3">
-          <HardHat className="h-8 w-8 animate-bounce text-emerald-400" />
-          <span className="text-lg font-bold tracking-wide">
+          <HardHat className="h-8 w-8 animate-bounce text-amber-400" />
+          <span className="text-sm font-semibold tracking-wide text-zinc-200">
             {lang === 'en' ? 'Loading JGM ConTech...' : 'Cargando JGM ConTech...'}
           </span>
         </div>
@@ -1137,14 +1137,16 @@ export default function Home() {
           {/* COLUMNA IZQUIERDA (5 COLS EN DESKTOP): ESTACIÓN DE CAPTURA RÁPIDA */}
           <div className="xl:col-span-5 rounded-2xl steel-card p-5 no-print">
             
-            <div className="flex items-center justify-between gap-2 mb-3.5 pb-3 border-b border-slate-100">
+            <div className="flex items-center justify-between gap-2 mb-3.5 pb-3 border-b border-zinc-100">
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-slate-700" />
-                <h2 className="text-sm font-bold text-slate-900">
+                <div className="w-7 h-7 rounded-lg bg-[#0A0A0A] text-amber-400 flex items-center justify-center shrink-0">
+                  <FileText className="h-3.5 w-3.5" />
+                </div>
+                <h2 className="text-sm font-semibold tracking-tight text-zinc-950">
                   {lang === 'en' ? 'Daily Field Progress Capture' : 'Captura Diaria de Avance en Campo'}
                 </h2>
               </div>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 border border-slate-200">
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-zinc-50 text-zinc-500 border border-zinc-200">
                 {lang === 'en' ? 'Imperial (US)' : 'Métrico (SI)'}
               </span>
             </div>
@@ -1585,7 +1587,7 @@ export default function Home() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-xl bg-slate-900 py-3.5 text-sm font-bold text-white shadow-lg shadow-slate-900/10 hover:bg-slate-800 active:scale-[0.99] transition disabled:bg-slate-400 flex items-center justify-center gap-2"
+            className="w-full rounded-xl bg-[#0A0A0A] py-3.5 text-sm font-semibold text-white hover:bg-amber-500 hover:text-zinc-950 active:scale-[0.99] transition disabled:bg-zinc-400 flex items-center justify-center gap-2"
           >
             <Send className="h-4 w-4" />
             {isDemo
@@ -1607,11 +1609,13 @@ export default function Home() {
       {/* COLUMNA DERECHA (7 COLS EN DESKTOP): HISTORIAL EN VIVO Y EXPORTES */}
       <div className="xl:col-span-7 rounded-2xl steel-card p-5">
         
-        <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3.5 pb-3 border-b border-slate-100 no-print">
-          <div>
-            <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <FileText className="h-4 w-4 text-emerald-600" />
-              <span>
+        <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3.5 pb-3 border-b border-zinc-100 no-print">
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-lg bg-[#0A0A0A] text-amber-400 flex items-center justify-center shrink-0">
+              <FileText className="h-3.5 w-3.5" />
+            </div>
+            <div>
+              <h2 className="text-sm font-semibold tracking-tight text-zinc-950">
                 {isDemo
                   ? lang === 'en'
                     ? `Demo Field Log Entries (${registrosFiltrados.length})`
@@ -1619,44 +1623,44 @@ export default function Home() {
                   : lang === 'en'
                   ? `Cloud Field Records (${registrosFiltrados.length})`
                   : `Registros en la Nube (${registrosFiltrados.length})`}
-              </span>
-            </h2>
-            <p className="text-[11px] text-slate-500 mt-0.5">
-              {isDemo
-                ? lang === 'en'
-                  ? 'ISO 19650 local interactive showcase'
-                  : 'Historial local interactivo ISO 19650'
-                : lang === 'en'
-                ? 'Synced in PostgreSQL'
-                : 'Sincronizado en PostgreSQL'}
-            </p>
+              </h2>
+              <p className="text-[11px] text-zinc-500">
+                {isDemo
+                  ? lang === 'en'
+                    ? 'ISO 19650 local interactive showcase'
+                    : 'Historial local interactivo ISO 19650'
+                  : lang === 'en'
+                  ? 'Synced in PostgreSQL'
+                  : 'Sincronizado en PostgreSQL'}
+              </p>
+            </div>
           </div>
 
           <div className="flex items-center gap-1.5 flex-wrap">
             <button
               onClick={() => cargarRegistros()}
               title={lang === 'en' ? 'Reload' : 'Recargar'}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 transition"
+              className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-zinc-700 hover:bg-zinc-50 transition"
             >
               <RefreshCw className="h-3.5 w-3.5" /> {lang === 'en' ? 'Reload' : 'Recargar'}
             </button>
             <button
               onClick={() => setShowReporteModal(true)}
-              className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-2.5 py-1.5 text-[11px] font-semibold text-white transition"
+              className="inline-flex items-center gap-1 rounded-lg bg-amber-500 hover:bg-amber-400 px-2.5 py-1.5 text-[11px] font-semibold text-zinc-950 transition"
             >
               <FileText className="h-3.5 w-3.5" /> {lang === 'en' ? 'Report PDF' : 'Informe PDF'}
             </button>
             <button
               onClick={exportarCSV}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 transition"
+              className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-zinc-700 hover:bg-zinc-50 transition"
             >
               <Download className="h-3.5 w-3.5" /> CSV
             </button>
             <button
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-slate-800 transition"
+              className="inline-flex items-center gap-1 rounded-lg bg-[#0A0A0A] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-zinc-800 transition"
             >
-              <Printer className="h-3.5 w-3.5" /> {lang === 'en' ? 'Print' : 'Imprimir'}
+              <Printer className="h-3.5 w-3.5 text-amber-400" /> {lang === 'en' ? 'Print' : 'Imprimir'}
             </button>
           </div>
         </div>
@@ -1664,13 +1668,13 @@ export default function Home() {
         {/* FILTROS Y BUSCADOR */}
         <div className="flex flex-wrap gap-2.5 mb-4 no-print">
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+            <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-zinc-400" />
             <input
               type="text"
               value={filtroTexto}
               onChange={(e) => setFiltroTexto(e.target.value)}
               placeholder={lang === 'en' ? 'Filter by activity or date...' : 'Buscar por actividad o fecha...'}
-              className="w-full rounded-lg border border-slate-200 pl-8 pr-3 py-1.5 text-xs"
+              className="w-full rounded-lg border border-zinc-200 bg-white pl-8 pr-3 py-1.5 text-xs"
             />
           </div>
 
@@ -1684,10 +1688,10 @@ export default function Home() {
                 key={tipo.id}
                 type="button"
                 onClick={() => setFiltroFecha(tipo.id)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   filtroFecha === tipo.id
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-[#0A0A0A] text-white'
+                    : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
                 }`}
               >
                 {tipo.label}
@@ -1696,10 +1700,10 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setFiltroSoloFotos((v) => !v)}
-              className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold transition border ${
+              className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition border ${
                 filtroSoloFotos
-                  ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                  : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'
+                  ? 'bg-amber-500 text-zinc-950 border-amber-500'
+                  : 'bg-white text-zinc-600 border-zinc-200 hover:bg-zinc-50'
               }`}
               title={lang === 'en' ? 'Show only entries with photo evidence' : 'Mostrar solo registros con evidencia fotográfica'}
             >
@@ -1827,9 +1831,9 @@ export default function Home() {
         </div>
 
         {/* 2. VISTA ESCRITORIO: TABLA COMPLETA (MD EN ADELANTE) */}
-        <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-200">
+        <div className="hidden md:block overflow-x-auto rounded-xl border border-zinc-200">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-700 uppercase font-bold text-[11px] tracking-wider border-b border-slate-200">
+            <thead className="bg-zinc-50 text-zinc-500 uppercase font-semibold text-[10px] tracking-[0.08em] border-b border-zinc-200">
               <tr>
                 <th className="py-2.5 px-2.5 whitespace-nowrap">{lang === 'en' ? 'Date' : 'Fecha'}</th>
                 <th className="py-2.5 px-2.5">{lang === 'en' ? 'Work Activity' : 'Actividad de Obra'}</th>
@@ -1894,12 +1898,12 @@ export default function Home() {
                                 foto: fotoUrl
                               });
                             }}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-[10px] border border-emerald-200 transition whitespace-nowrap"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-[10px] border border-amber-200 transition whitespace-nowrap"
                           >
-                            <Camera className="h-3 w-3 shrink-0" /> {lang === 'en' ? 'View' : 'Ver Foto'}
+                            <Camera className="h-3 w-3 shrink-0 text-amber-600" /> {lang === 'en' ? 'View' : 'Ver Foto'}
                           </button>
                         ) : (
-                          <label className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-dashed border-slate-300 hover:bg-slate-50 text-slate-500 font-semibold text-[10px] cursor-pointer transition whitespace-nowrap">
+                          <label className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-dashed border-zinc-300 hover:border-amber-400 hover:bg-amber-50/40 text-zinc-500 font-semibold text-[10px] cursor-pointer transition whitespace-nowrap">
                             <Camera className="h-3 w-3 shrink-0" /> {lang === 'en' ? '+ Photo' : '+ Foto'}
                             <input
                               type="file"
@@ -1913,12 +1917,12 @@ export default function Home() {
                       </td>
                       <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
                         {item.isOffline ? (
-                          <span className="inline-flex items-center gap-1 rounded bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800 whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800 whitespace-nowrap">
                             <Clock className="h-3 w-3 shrink-0" /> Offline
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 whitespace-nowrap">
-                            <CheckCircle2 className="h-3 w-3 shrink-0" /> {isDemo ? (lang === 'en' ? 'Demo OK' : 'Demo OK') : lang === 'en' ? 'Synced' : 'Nube OK'}
+                          <span className="inline-flex items-center gap-1 rounded-md bg-zinc-100 border border-zinc-200 px-2 py-0.5 text-[10px] font-semibold text-zinc-700 whitespace-nowrap">
+                            <CheckCircle2 className="h-3 w-3 shrink-0 text-amber-500" /> {isDemo ? (lang === 'en' ? 'Demo OK' : 'Demo OK') : lang === 'en' ? 'Synced' : 'Nube OK'}
                           </span>
                         )}
                       </td>
