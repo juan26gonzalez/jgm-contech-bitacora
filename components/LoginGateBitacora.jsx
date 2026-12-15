@@ -47,43 +47,43 @@ export default function LoginGateBitacora({
 
   return (
     <main
-      className="min-h-screen relative overflow-hidden bg-[#0B1F3A] text-white flex items-center justify-center p-4 sm:p-6"
+      className="min-h-screen relative overflow-hidden bg-[#0A0A0A] text-white flex items-center justify-center p-4 sm:p-6"
       style={{
         backgroundImage:
-          'radial-gradient(circle at 18% 20%, rgba(245, 158, 11, 0.22), transparent 45%), radial-gradient(circle at 85% 80%, rgba(37, 99, 235, 0.16), transparent 45%), linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px)',
-        backgroundSize: '100% 100%, 100% 100%, 36px 36px, 36px 36px',
+          'radial-gradient(circle at 18% 18%, rgba(245, 158, 11, 0.10), transparent 46%), linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px)',
+        backgroundSize: '100% 100%, 40px 40px, 40px 40px',
       }}
     >
-      <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 rounded-3xl overflow-hidden shadow-[0_25px_70px_-15px_rgba(3,10,24,0.8)] border border-amber-500/25 bg-[#0F294D]/80 backdrop-blur-xl">
-        {/* Left Corporate Blueprint Brand Panel */}
-        <div className="hidden md:flex md:col-span-6 flex-col justify-between p-9 bg-gradient-to-br from-[#0F294D] via-[#0B1F3A] to-[#261D10] border-r border-slate-800/80">
+      <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 rounded-2xl overflow-hidden shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)] border border-white/10 bg-[#111113]/95 backdrop-blur-xl">
+        {/* Left Minimalist Obsidian Brand Panel */}
+        <div className="hidden md:flex md:col-span-6 flex-col justify-between p-9 bg-[#0D0D0F] border-r border-white/[0.08]">
           <div className="space-y-6">
             <div className="flex items-center justify-between gap-2">
               <div className="inline-flex items-center gap-3">
                 <img
                   src="/logo-mark.png"
                   alt="JGM ConTech"
-                  className="w-12 h-12 rounded-xl shadow-md shrink-0"
+                  className="w-11 h-11 rounded-xl shrink-0"
                 />
                 <div>
-                  <div className="text-xs font-extrabold tracking-widest uppercase text-amber-400">
-                    JGM ConTech
+                  <div className="text-xs font-bold tracking-[0.18em] uppercase text-white">
+                    JGM CONTECH
                   </div>
-                  <div className="text-[11px] text-white font-semibold">
+                  <div className="text-[11px] text-amber-400 font-medium tracking-tight">
                     {isEn ? 'Digital Field Log · ISO 19650' : 'Bitácora de Campo · ISO 19650'}
                   </div>
                 </div>
               </div>
 
-              <div className="inline-flex items-center rounded-lg bg-white/10 border border-white/15 p-0.5 text-[10px] font-bold">
-                <Globe className="w-3 h-3 text-amber-300 ml-1.5 mr-1" />
+              <div className="inline-flex items-center rounded-lg bg-white/[0.04] border border-white/10 p-0.5 text-[10px] font-semibold">
+                <Globe className="w-3 h-3 text-zinc-400 ml-1.5 mr-1" />
                 <button
                   type="button"
                   onClick={() => setLang('es')}
                   className={`px-2 py-0.5 rounded-md transition-colors ${
                     lang === 'es'
-                      ? 'bg-amber-500 text-slate-950'
-                      : 'text-slate-300 hover:text-white'
+                      ? 'bg-white text-black'
+                      : 'text-zinc-400 hover:text-white'
                   }`}
                 >
                   ES
@@ -93,8 +93,8 @@ export default function LoginGateBitacora({
                   onClick={() => setLang('en')}
                   className={`px-2 py-0.5 rounded-md transition-colors ${
                     lang === 'en'
-                      ? 'bg-amber-500 text-slate-950'
-                      : 'text-slate-300 hover:text-white'
+                      ? 'bg-white text-black'
+                      : 'text-zinc-400 hover:text-white'
                   }`}
                 >
                   EN
@@ -103,12 +103,12 @@ export default function LoginGateBitacora({
             </div>
 
             <div className="space-y-2.5">
-              <h1 className="text-2xl font-extrabold tracking-tight text-white leading-snug">
+              <h1 className="text-2xl font-bold tracking-tight text-white leading-snug">
                 {isEn
                   ? 'Field Capture, Concrete QA & 4D Schedule Sync'
                   : 'Control Diario en Obra, Calidad NSR-10 y Avance 4D'}
               </h1>
-              <p className="text-xs text-blue-100/80 leading-relaxed">
+              <p className="text-xs text-zinc-400 leading-relaxed">
                 {isEn
                   ? 'Engineered for site residents and QA inspectors: georeferenced logs, structural CAD sheets, and direct sync with BIM 5D.'
                   : 'Diseñada para residentes e interventoría: registros con sello GPS, planos estructurales CAD y sincronización directa con Gerencia BIM 5D.'}
@@ -117,14 +117,14 @@ export default function LoginGateBitacora({
 
             <div className="space-y-3 pt-2">
               <div className="flex items-start gap-3">
-                <span className="p-1.5 rounded-lg bg-amber-950/90 border border-amber-400/30 text-amber-300 shrink-0">
+                <span className="p-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-amber-400 shrink-0">
                   <Camera className="w-4 h-4" />
                 </span>
                 <div>
-                  <div className="text-xs font-bold text-white">
+                  <div className="text-xs font-semibold text-white">
                     {isEn ? 'GPS Field Logs & Voice Dictation' : 'Bitácora con Sello GPS y Dictado por Voz'}
                   </div>
-                  <div className="text-[11px] text-blue-200/75">
+                  <div className="text-[11px] text-zinc-400">
                     {isEn
                       ? 'Timestamped photographic evidence linked to WBS items.'
                       : 'Evidencia fotográfica georreferenciada vinculada a cada frente WBS.'}
@@ -133,14 +133,14 @@ export default function LoginGateBitacora({
               </div>
 
               <div className="flex items-start gap-3">
-                <span className="p-1.5 rounded-lg bg-amber-950/90 border border-amber-400/30 text-amber-300 shrink-0">
+                <span className="p-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-amber-400 shrink-0">
                   <ClipboardCheck className="w-4 h-4" />
                 </span>
                 <div>
-                  <div className="text-xs font-bold text-white">
+                  <div className="text-xs font-semibold text-white">
                     {isEn ? 'NSR-10 Concrete QA & Structural CAD Sheets' : 'Calidad de Concreto NSR-10 y Planos CAD'}
                   </div>
-                  <div className="text-[11px] text-blue-200/75">
+                  <div className="text-[11px] text-zinc-400">
                     {isEn
                       ? 'Cylinder compression curves, steel reinforcement sheets & RFI tracking.'
                       : 'Ensayos de cilindros a 7/28 días, planchas de acero y control de RFIs.'}
@@ -149,14 +149,14 @@ export default function LoginGateBitacora({
               </div>
 
               <div className="flex items-start gap-3">
-                <span className="p-1.5 rounded-lg bg-amber-950/90 border border-amber-400/30 text-amber-300 shrink-0">
+                <span className="p-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-amber-400 shrink-0">
                   <WifiOff className="w-4 h-4" />
                 </span>
                 <div>
-                  <div className="text-xs font-bold text-white">
+                  <div className="text-xs font-semibold text-white">
                     {isEn ? 'Offline-First Site Operations' : 'Operación Offline-First en Obra'}
                   </div>
-                  <div className="text-[11px] text-blue-200/75">
+                  <div className="text-[11px] text-zinc-400">
                     {isEn
                       ? 'Queue daily reports without signal and auto-sync when back online.'
                       : 'Captura en sótanos o frentes sin señal con sincronización automática.'}
