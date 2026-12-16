@@ -86,6 +86,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
   const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  const pinchRef = React.useRef({ active: false, dist: 0, startZoom: 1 });
 
   // Modal de Subida / Inserción local privada
   const [showModalSubir, setShowModalSubir] = useState(false);
@@ -583,17 +584,41 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
               onMouseUp={() => setIsDragging(false)}
               onMouseLeave={() => setIsDragging(false)}
               onTouchStart={(e) => {
-                if (planoSeleccionado?.esPdf || e.touches.length !== 1) return;
-                const t = e.touches[0];
-                setIsDragging(true);
-                setDragStart({ x: t.clientX - panOffset.x, y: t.clientY - panOffset.y });
+                if (planoSeleccionado?.esPdf) return;
+                if (e.touches.length === 2) {
+                  setIsDragging(false);
+                  const dx = e.touches[0].clientX - e.touches[1].clientX;
+                  const dy = e.touches[0].clientY - e.touches[1].clientY;
+                  pinchRef.current = { active: true, dist: Math.hypot(dx, dy), startZoom: zoomLevel };
+                  return;
+                }
+                if (e.touches.length === 1) {
+                  const t = e.touches[0];
+                  setIsDragging(true);
+                  setDragStart({ x: t.clientX - panOffset.x, y: t.clientY - panOffset.y });
+                }
               }}
               onTouchMove={(e) => {
-                if (!isDragging || planoSeleccionado?.esPdf || e.touches.length !== 1) return;
-                const t = e.touches[0];
-                setPanOffset({ x: t.clientX - dragStart.x, y: t.clientY - dragStart.y });
+                if (planoSeleccionado?.esPdf) return;
+                if (e.touches.length === 2 && pinchRef.current.active) {
+                  const dx = e.touches[0].clientX - e.touches[1].clientX;
+                  const dy = e.touches[0].clientY - e.touches[1].clientY;
+                  const newDist = Math.hypot(dx, dy);
+                  if (pinchRef.current.dist > 0) {
+                    const nextZoom = pinchRef.current.startZoom * (newDist / pinchRef.current.dist);
+                    setZoomLevel(Math.min(Math.max(Number(nextZoom.toFixed(2)), 0.5), 5.0));
+                  }
+                  return;
+                }
+                if (isDragging && e.touches.length === 1) {
+                  const t = e.touches[0];
+                  setPanOffset({ x: t.clientX - dragStart.x, y: t.clientY - dragStart.y });
+                }
               }}
-              onTouchEnd={() => setIsDragging(false)}
+              onTouchEnd={() => {
+                setIsDragging(false);
+                pinchRef.current.active = false;
+              }}
               className={`flex-1 overflow-hidden p-4 bg-[#0A0A0A] flex items-center justify-center min-h-[480px] select-none touch-none ${
                 planoSeleccionado?.esPdf ? '' : isDragging ? 'cursor-grabbing' : 'cursor-grab'
               }`}
