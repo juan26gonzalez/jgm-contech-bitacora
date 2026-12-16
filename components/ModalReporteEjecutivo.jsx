@@ -195,9 +195,9 @@ export default function ModalReporteEjecutivo({
       <div className="w-full max-w-4xl max-h-[96vh] flex flex-col rounded-2xl steel-card shadow-2xl overflow-hidden">
         
         {/* BARRA SUPERIOR DE CONTROLES (NO IMPRIMIBLE) */}
-        <div className="p-3 sm:p-4 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+        <div className="p-3 sm:p-4 bg-[#0A0A0A] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shrink-0">
+            <span className="p-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30 shrink-0">
               <FileText className="h-4 sm:h-5 w-4 sm:w-5" />
             </span>
             <div>
@@ -226,7 +226,7 @@ export default function ModalReporteEjecutivo({
 
             <button
               onClick={imprimirPDF}
-              className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-xs font-bold text-white transition shadow-sm whitespace-nowrap"
+              className="inline-flex items-center gap-1 rounded-lg bg-amber-500 hover:bg-amber-400 px-3 py-1.5 text-xs font-bold text-white transition shadow-sm whitespace-nowrap"
             >
               <Printer className="h-3.5 w-3.5" /> {lang === 'en' ? 'Print / PDF' : 'Imprimir / PDF'}
             </button>
@@ -245,11 +245,11 @@ export default function ModalReporteEjecutivo({
         <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 md:p-10 bg-white text-slate-900 printable-document">
           
           {/* MEMBRETE OFICIAL DE OBRA */}
-          <div className="border-b-2 border-slate-900 pb-4 mb-5">
+          <div className="border-b-2 border-[#0A0A0A] pb-4 mb-5">
             <div className="flex flex-col sm:flex-row justify-between items-start gap-3">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <div className="p-1 rounded bg-slate-900 text-white inline-block">
+                  <div className="p-1 rounded bg-[#0A0A0A] text-white inline-block">
                     <HardHat className="h-4 sm:h-5 w-4 sm:w-5" />
                   </div>
                   <span className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">JGM ConTech</span>
@@ -272,7 +272,7 @@ export default function ModalReporteEjecutivo({
                   {lang === 'en' ? 'Issue Date:' : 'Fecha de Emisión:'}{' '}
                   <strong>{new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'es-CO')}</strong>
                 </div>
-                <div className="text-[11px] text-emerald-700 font-bold">
+                <div className="text-[11px] text-amber-600 font-bold">
                   {lang === 'en' ? 'Verified against Field Log' : 'Reporte Conforme a Bitácora'}
                 </div>
               </div>
@@ -306,7 +306,7 @@ export default function ModalReporteEjecutivo({
           {/* 1. RESUMEN EJECUTIVO DEL PERÍODO */}
           <div className="mb-6">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2.5 flex items-center gap-1.5">
-              <TrendingUp className="h-4 w-4 text-emerald-600" />
+              <TrendingUp className="h-4 w-4 text-amber-500" />
               {lang === 'en'
                 ? '1. Physical Execution Summary for Period'
                 : '1. Resumen de Ejecución Física del Período'}
@@ -331,7 +331,7 @@ export default function ModalReporteEjecutivo({
                 <span className="text-[11px] font-bold text-slate-500 uppercase">
                   {lang === 'en' ? 'Photographic Evidence' : 'Evidencias Fotográficas'}
                 </span>
-                <div className="text-lg sm:text-2xl font-black text-emerald-700">{fotosPeriodo.length}</div>
+                <div className="text-lg sm:text-2xl font-black text-amber-600">{fotosPeriodo.length}</div>
               </div>
             </div>
 
@@ -410,7 +410,7 @@ export default function ModalReporteEjecutivo({
                     <div className="p-3 bg-slate-50 border-t border-slate-200 text-[11px] space-y-1">
                       <div className="flex justify-between items-center font-bold text-slate-900">
                         <span className="truncate pr-2">{localizeActivity(fotoItem.actividad, lang)}</span>
-                        <span className="text-emerald-700 shrink-0 font-black">
+                        <span className="text-amber-600 shrink-0 font-black">
                           {formatQty(fotoItem.cantidad, fotoItem.unidad)} {unitLabel(fotoItem.unidad)}
                         </span>
                       </div>
@@ -431,7 +431,7 @@ export default function ModalReporteEjecutivo({
           </div>
 
           {/* 3. FIRMAS FORMALES DE ENTREGA Y APROBACIÓN */}
-          <div className="mt-8 pt-6 border-t-2 border-slate-900 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 text-center text-xs">
+          <div className="mt-8 pt-6 border-t-2 border-[#0A0A0A] grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 text-center text-xs">
             <div className="flex flex-col items-center">
               <div className="border-b border-slate-400 w-48 sm:w-56 mb-2" />
               <p className="font-black text-slate-900">
@@ -513,7 +513,7 @@ export default function ModalReporteEjecutivo({
           </span>
           <button
             onClick={onClose}
-            className="w-full sm:w-auto rounded-lg bg-slate-900 px-4 py-1.5 text-xs font-bold text-white hover:bg-slate-800 transition"
+            className="w-full sm:w-auto rounded-lg bg-[#0A0A0A] px-4 py-1.5 text-xs font-bold text-white hover:bg-zinc-800 transition"
           >
             {lang === 'en' ? 'Close Report' : 'Cerrar Informe'}
           </button>
