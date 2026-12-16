@@ -88,6 +88,24 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const pinchRef = React.useRef({ active: false, dist: 0, startZoom: 1 });
 
+  const openPlano = (plano) => {
+    setZoomLevel(1);
+    setRotacion(0);
+    setPanOffset({ x: 0, y: 0 });
+    setIsDragging(false);
+    pinchRef.current = { active: false, dist: 0, startZoom: 1 };
+    setPlanoSeleccionado(plano);
+  };
+
+  const closePlano = () => {
+    setIsDragging(false);
+    pinchRef.current = { active: false, dist: 0, startZoom: 1 };
+    setPanOffset({ x: 0, y: 0 });
+    setZoomLevel(1);
+    setRotacion(0);
+    setPlanoSeleccionado(null);
+  };
+
   // Modal de Subida / Inserción local privada
   const [showModalSubir, setShowModalSubir] = useState(false);
   const [nuevoCodigo, setNuevoCodigo] = useState('');
@@ -337,11 +355,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
               <div>
                 {/* VISTA PREVIA / MINIATURA DEL PLANO */}
                 <div
-                  onClick={() => {
-                    setPlanoSeleccionado(plano);
-                    setZoomLevel(1);
-                    setRotacion(0);
-                  }}
+                  onClick={() => openPlano(plano)}
                   className="h-44 bg-[#0A0A0A] border-b border-zinc-200 overflow-hidden relative cursor-pointer group"
                 >
                   {plano.archivoThumb || plano.archivoImg ? (
@@ -455,11 +469,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
                 </div>
 
                 <button
-                  onClick={() => {
-                    setPlanoSeleccionado(plano);
-                    setZoomLevel(1);
-                    setRotacion(0);
-                  }}
+                  onClick={() => openPlano(plano)}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-[#0A0A0A] hover:bg-amber-500 hover:text-zinc-950 px-3 py-1.5 text-xs font-semibold text-white transition"
                 >
                   <Eye className="h-3.5 w-3.5" /> {lang === 'en' ? 'Open Viewer' : 'Abrir Visor'}
@@ -543,7 +553,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
                 ) : null}
 
                 <button
-                  onClick={() => setPlanoSeleccionado(null)}
+                  onClick={closePlano}
                   className="ml-1 p-1.5 rounded-lg bg-zinc-900 hover:bg-rose-600 border border-white/10 text-zinc-300 hover:text-white transition"
                   title={lang === 'en' ? 'Close viewer' : 'Cerrar visor'}
                 >
@@ -619,11 +629,16 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
                 setIsDragging(false);
                 pinchRef.current.active = false;
               }}
+              onTouchCancel={() => {
+                setIsDragging(false);
+                pinchRef.current.active = false;
+              }}
               className={`flex-1 overflow-hidden p-4 bg-[#0A0A0A] flex items-center justify-center min-h-[480px] select-none touch-none ${
                 planoSeleccionado?.esPdf ? '' : isDragging ? 'cursor-grabbing' : 'cursor-grab'
               }`}
             >
               <div
+                key={planoSeleccionado.codigo || planoSeleccionado.id}
                 className="origin-center max-w-full rounded-lg border border-white/25"
                 style={{
                   transform: planoSeleccionado.esPdf
