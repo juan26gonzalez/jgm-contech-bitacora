@@ -83,6 +83,9 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
   const [planoSeleccionado, setPlanoSeleccionado] = useState(null);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [rotacion, setRotacion] = useState(0);
+  const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
 
   // Modal de Subida / Inserción local privada
   const [showModalSubir, setShowModalSubir] = useState(false);
@@ -245,19 +248,19 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
 
       {/* 1. CABECERA DEL REPOSITORIO DE PLANOS */}
       <div className="rounded-2xl steel-card p-5 sm:p-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-zinc-100">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="p-2.5 rounded-xl bg-slate-900 text-white shadow-md">
+            <div className="flex items-center gap-3">
+              <span className="p-2.5 rounded-xl bg-[#0A0A0A] text-amber-400 border border-white/10 shrink-0">
                 <Compass className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="text-lg sm:text-xl font-bold text-slate-900 leading-tight">
+                <h2 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950 leading-tight">
                   {lang === 'en'
                     ? '2-Storey RC Frame & Balcony — Architectural & Rebar CAD Sheets'
                     : 'Pórtico 2 Niveles + Balcón — Planos Arquitectónicos y Despiece Acero'}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-zinc-500 mt-0.5">
                   {lang === 'en'
                     ? 'Synced 1:1 with the 3D BIM model (Plan L1/L2, Footings, Pedestals, Columns, Beams, Slabs & Stair)'
                     : 'Sincronizados 1:1 con el modelo 3D BIM (Planta 1 y 2, Cimentación, Columnas, Vigas, Losas y Escalera c/ refuerzo)'}
@@ -269,7 +272,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
           <div className="flex items-center gap-2 flex-wrap">
             <button
               onClick={() => setShowModalSubir(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-800 transition shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A0A0A] hover:bg-amber-500 hover:text-zinc-950 px-3.5 py-2 text-xs font-semibold text-white transition"
             >
               <Plus className="h-4 w-4" /> {lang === 'en' ? 'Load Local Drawing (PNG/PDF)' : 'Cargar Plano Local (PNG/PDF)'}
             </button>
@@ -278,32 +281,38 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
 
         {/* 2. CHIPS DE DISCIPLINAS */}
         <div className="flex items-center gap-2 overflow-x-auto pt-4 pb-1">
-          {disciplinas.map((disc) => (
-            <button
-              key={disc}
-              onClick={() => setDisciplinaActiva(disc)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
-                disciplinaActiva === disc
-                  ? 'bg-slate-900 text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
-            >
-              {getDiscLabel(disc)} ({disc === 'Todas' ? activePlanos.length : activePlanos.filter(p => p.disciplina === disc).length})
-            </button>
-          ))}
+          {disciplinas.map((disc) => {
+            const isActive = disciplinaActiva === disc;
+            const count = disc === 'Todas' ? activePlanos.length : activePlanos.filter(p => p.disciplina === disc).length;
+            return (
+              <button
+                key={disc}
+                onClick={() => setDisciplinaActiva(disc)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition whitespace-nowrap tabular-nums ${
+                  isActive
+                    ? 'bg-[#0A0A0A] text-white'
+                    : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 hover:text-zinc-950'
+                }`}
+              >
+                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />}
+                <span>{getDiscLabel(disc)}</span>
+                <span className={isActive ? 'text-amber-400' : 'text-zinc-400'}>({count})</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* 3. BARRA DE BÚSQUEDA */}
       <div className="rounded-xl steel-subcard p-3">
         <div className="relative">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
           <input
             type="text"
             placeholder={lang === 'en' ? 'Search by sheet code (e.g. ARQ-01, EST-01..04), title or rebar spec...' : 'Buscar por código (ej. ARQ-01, ARQ-02, EST-01..EST-04), título o refuerzo...'}
             value={filtroTexto}
             onChange={(e) => setFiltroTexto(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:border-slate-800 focus:outline-none"
+            className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-amber-500 focus:outline-none"
           />
         </div>
       </div>
@@ -312,16 +321,16 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {planosFiltrados.length === 0 ? (
           <div className="col-span-full rounded-2xl steel-card p-12 text-center">
-            <Compass className="h-12 w-12 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-slate-700">{lang === 'en' ? 'No drawings found' : 'No se encontraron planos'}</h3>
-            <p className="text-xs text-slate-500 mt-1">{lang === 'en' ? 'Try another search keyword or upload a new sheet.' : 'Prueba con otra palabra clave o agrega un plano nuevo.'}</p>
+            <Compass className="h-12 w-12 text-zinc-300 mx-auto mb-3" />
+            <h3 className="text-base font-bold text-zinc-700">{lang === 'en' ? 'No drawings found' : 'No se encontraron planos'}</h3>
+            <p className="text-xs text-zinc-500 mt-1">{lang === 'en' ? 'Try another search keyword or upload a new sheet.' : 'Prueba con otra palabra clave o agrega un plano nuevo.'}</p>
           </div>
         ) : (
           planosFiltrados.map((plano) => (
             <div
               key={plano.id}
-              className={`rounded-2xl steel-card hover:shadow-md transition overflow-hidden flex flex-col justify-between ${
-                plano.esModificado ? 'border-amber-300 bg-amber-50/20' : 'border-slate-200'
+              className={`rounded-2xl steel-card overflow-hidden flex flex-col justify-between ${
+                plano.esModificado ? 'border-amber-300 bg-amber-50/20' : ''
               }`}
             >
               <div>
@@ -332,7 +341,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
                     setZoomLevel(1);
                     setRotacion(0);
                   }}
-                  className="h-44 bg-slate-950 border-b border-slate-200 overflow-hidden relative cursor-pointer group"
+                  className="h-44 bg-[#0A0A0A] border-b border-zinc-200 overflow-hidden relative cursor-pointer group"
                 >
                   {plano.archivoThumb || plano.archivoImg ? (
                     <img
@@ -343,81 +352,81 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
                   ) : plano.esPdf ? (
                     <div className="w-full h-full flex flex-col items-center justify-center text-rose-400 p-4">
                       <FileText className="h-10 w-10 mb-2 opacity-85" />
-                      <span className="text-xs font-mono font-bold text-white">{plano.codigo}</span>
+                      <span className="text-xs font-bold text-white tabular-nums">{plano.codigo}</span>
                       <span className="text-[10px] text-rose-200 truncate max-w-full">
                         {plano.archivoNombre || (lang === 'en' ? 'Local PDF Sheet' : 'Plano PDF Local')}
                       </span>
                     </div>
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center text-cyan-400 p-4">
-                      <Compass className="h-10 w-10 mb-2 opacity-60" />
-                      <span className="text-xs font-mono font-bold text-white">{plano.codigo}</span>
-                      <span className="text-[10px] text-cyan-300">{lang === 'en' ? 'Schematic View' : 'Vista esquemática'}</span>
+                    <div className="w-full h-full flex flex-col items-center justify-center text-amber-400 p-4">
+                      <Compass className="h-10 w-10 mb-2 opacity-70" />
+                      <span className="text-xs font-bold text-white tabular-nums">{plano.codigo}</span>
+                      <span className="text-[10px] text-zinc-400">{lang === 'en' ? 'Schematic View' : 'Vista esquemática'}</span>
                     </div>
                   )}
 
                   {/* Etiqueta flotante con código de plano */}
-                  <div className="absolute top-2 left-2 flex items-center gap-1.5">
-                    <span className="px-2 py-0.5 rounded-md bg-slate-900/90 text-white font-mono text-[11px] font-black shadow border border-slate-700">
+                  <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                    <span className="px-2 py-0.5 rounded-md bg-[#0A0A0A]/90 text-amber-400 text-[11px] font-bold tracking-wide tabular-nums border border-amber-500/30">
                       {plano.codigo}
                     </span>
                     {plano.esModificado && (
-                      <span className="px-2 py-0.5 rounded-md bg-amber-500 text-white font-bold text-[10px] shadow inline-flex items-center gap-1">
+                      <span className="px-2 py-0.5 rounded-md bg-amber-500 text-zinc-950 font-bold text-[10px] inline-flex items-center gap-1">
                         <AlertTriangle className="h-3 w-3" /> {lang === 'en' ? 'Field Modified' : 'Modificado en Obra'}
                       </span>
                     )}
                   </div>
 
-                  <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold gap-1.5">
-                    <Eye className="h-4 w-4" /> {lang === 'en' ? 'Inspect Drawing' : 'Inspeccionar Plano'}
+                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-semibold gap-1.5">
+                    <Eye className="h-4 w-4 text-amber-400" /> {lang === 'en' ? 'Inspect Drawing' : 'Inspeccionar Plano'}
                   </div>
                 </div>
 
                 <div className="p-4">
                   {/* Título y Disciplina */}
                   <div className="flex justify-between items-start gap-2 mb-1.5">
-                    <h3 className="text-xs font-bold text-slate-900 line-clamp-2 leading-snug">
+                    <h3 className="text-xs font-bold text-zinc-950 line-clamp-2 leading-snug">
                       {getTitle(plano)}
                     </h3>
                   </div>
 
                   {plano.esModificado && (
-                    <div className="mb-2 p-2 rounded-lg bg-amber-100/70 border border-amber-200 text-[10px] font-bold text-amber-900 leading-tight flex items-start gap-1.5">
-                      <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                    <div className="mb-2 p-2 rounded-lg bg-amber-50 border border-amber-200 text-[10px] font-semibold text-amber-900 leading-tight flex items-start gap-1.5">
+                      <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5 text-amber-600" />
                       <span>{lang === 'en' ? 'Stair detail superseded by field modification.' : 'Ignorar escalera: Se ejecutó con modificación en obra.'}</span>
                     </div>
                   )}
 
-                  <p className="text-[11px] text-slate-500 line-clamp-2 mb-3 leading-relaxed">
+                  <p className="text-[11px] text-zinc-500 line-clamp-2 mb-3 leading-relaxed">
                     {getDesc(plano)}
                   </p>
 
                   {/* Ficha Técnica */}
-                  <div className="grid grid-cols-2 gap-2 text-[10px] bg-slate-50 p-2 rounded-lg border border-slate-100">
+                  <div className="grid grid-cols-2 gap-2 text-[10px] bg-zinc-50 p-2.5 rounded-lg border border-zinc-200/70">
                     <div>
-                      <span className="text-slate-400 block font-semibold">{lang === 'en' ? 'Scale:' : 'Escala:'}</span>
-                      <strong className="text-slate-700">{plano.escala}</strong>
+                      <span className="text-zinc-400 block font-medium">{lang === 'en' ? 'Scale:' : 'Escala:'}</span>
+                      <strong className="text-zinc-800 tabular-nums">{plano.escala}</strong>
                     </div>
                     <div>
-                      <span className="text-slate-400 block font-semibold">{lang === 'en' ? 'Date:' : 'Fecha:'}</span>
-                      <strong className="text-slate-700">{plano.fecha}</strong>
+                      <span className="text-zinc-400 block font-medium">{lang === 'en' ? 'Date:' : 'Fecha:'}</span>
+                      <strong className="text-zinc-800 tabular-nums">{plano.fecha}</strong>
                     </div>
                     <div className="col-span-2">
-                      <span className="text-slate-400 block font-semibold">{lang === 'en' ? 'Issued / QA:' : 'Responsable:'}</span>
-                      <span className="text-slate-700 font-semibold truncate block">{plano.responsable}</span>
+                      <span className="text-zinc-400 block font-medium">{lang === 'en' ? 'Issued / QA:' : 'Responsable:'}</span>
+                      <span className="text-zinc-800 font-semibold truncate block">{plano.responsable}</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Botones de Acción */}
-              <div className="p-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div className="p-3 bg-zinc-50 border-t border-zinc-100 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   {plano.archivoPdf ? (
                     <a
                       href={plano.archivoPdf}
                       download={`${plano.codigo}_${plano.titulo}.pdf`}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-slate-900 transition"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-600 hover:text-zinc-950 transition"
                     >
                       <Download className="h-3 w-3" /> PDF
                     </a>
@@ -425,19 +434,19 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
                     <a
                       href={plano.archivoImg}
                       download={`${plano.codigo}_PORTICO2N.svg`}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-slate-900 transition"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-600 hover:text-zinc-950 transition"
                     >
                       <Download className="h-3 w-3" /> SVG Vector
                     </a>
                   ) : (
-                    <span className="text-[10px] text-slate-400">IFC / SVG Vector</span>
+                    <span className="text-[10px] text-zinc-400">IFC / SVG Vector</span>
                   )}
                   {plano.isLocalUpload && (
                     <button
                       type="button"
                       onClick={() => handleEliminarPlanoLocal(plano)}
                       title={lang === 'en' ? 'Delete local drawing' : 'Eliminar plano local'}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 hover:text-rose-800 transition"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-600 hover:text-rose-800 transition"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -450,7 +459,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
                     setZoomLevel(1);
                     setRotacion(0);
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg bg-slate-900 hover:bg-slate-800 px-3 py-1.5 text-xs font-bold text-white transition shadow-sm"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0A0A0A] hover:bg-amber-500 hover:text-zinc-950 px-3 py-1.5 text-xs font-semibold text-white transition"
                 >
                   <Eye className="h-3.5 w-3.5" /> {lang === 'en' ? 'Open Viewer' : 'Abrir Visor'}
                 </button>
@@ -462,20 +471,20 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
 
       {/* 5. VISOR INTERACTIVO DE ULTRA ALTA DEFINICIÓN (MODAL FULLSCREEN) */}
       {planoSeleccionado && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-2 sm:p-4 backdrop-blur-md">
-          <div className="w-full max-w-6xl max-h-[96vh] flex flex-col rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-2 sm:p-4 backdrop-blur-md">
+          <div className="w-full max-w-6xl max-h-[96vh] flex flex-col rounded-2xl bg-[#0D0E10] border border-white/10 shadow-2xl overflow-hidden">
 
             {/* BARRA SUPERIOR DEL VISOR */}
-            <div className="p-3 sm:p-4 bg-slate-900 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white">
+            <div className="p-3 sm:p-4 bg-[#0A0A0A] border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white">
               <div className="flex items-center gap-2.5">
-                <span className="px-2.5 py-1 rounded-lg bg-cyan-900/60 text-cyan-400 border border-cyan-700 font-mono text-xs font-black">
+                <span className="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-bold tracking-wide tabular-nums">
                   {planoSeleccionado.codigo}
                 </span>
                 <div>
-                  <h3 className="text-xs sm:text-sm font-bold text-white leading-tight">
+                  <h3 className="text-xs sm:text-sm font-semibold text-white leading-tight">
                     {getTitle(planoSeleccionado)}
                   </h3>
-                  <p className="text-[10px] sm:text-[11px] text-slate-400">
+                  <p className="text-[10px] sm:text-[11px] text-zinc-400 tabular-nums">
                     {headerProjectName} • {lang === 'en' ? 'Scale' : 'Escala'} {planoSeleccionado.escala} • {planoSeleccionado.revision}
                   </p>
                 </div>
@@ -486,28 +495,28 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
                 <button
                   onClick={() => setZoomLevel(prev => Math.min(prev + 0.35, 4.0))}
                   title={lang === 'en' ? 'Zoom In' : 'Acercar (Zoom In)'}
-                  className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                  className="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 transition"
                 >
                   <ZoomIn className="h-4 w-4" />
                 </button>
                 <button
                   onClick={() => setZoomLevel(prev => Math.max(prev - 0.35, 0.75))}
                   title={lang === 'en' ? 'Zoom Out' : 'Alejar (Zoom Out)'}
-                  className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                  className="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 transition"
                 >
                   <ZoomOut className="h-4 w-4" />
                 </button>
                 <button
                   onClick={() => setRotacion(prev => (prev + 90) % 360)}
                   title={lang === 'en' ? 'Rotate 90°' : 'Girar 90°'}
-                  className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                  className="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 transition"
                 >
                   <RotateCw className="h-4 w-4" />
                 </button>
                 <button
-                  onClick={() => { setZoomLevel(1); setRotacion(0); }}
+                  onClick={() => { setZoomLevel(1); setRotacion(0); setPanOffset({ x: 0, y: 0 }); }}
                   title={lang === 'en' ? 'Reset Zoom' : 'Restablecer vista a tamaño original'}
-                  className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-300 transition"
+                  className="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-[11px] font-semibold text-zinc-200 tabular-nums transition"
                 >
                   {Math.round(zoomLevel * 100)}%
                 </button>
@@ -518,7 +527,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
                     download={`${planoSeleccionado.codigo}_${planoSeleccionado.titulo}.pdf`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-2.5 py-1.5 text-xs font-bold text-white transition shadow-sm"
+                    className="inline-flex items-center gap-1 rounded-lg bg-amber-500 hover:bg-amber-400 px-3 py-1.5 text-xs font-bold text-zinc-950 transition"
                   >
                     <Download className="h-3.5 w-3.5" /> PDF
                   </a>
@@ -526,7 +535,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
                   <a
                     href={planoSeleccionado.archivoImg}
                     download={`${planoSeleccionado.codigo}_PORTICO2N.svg`}
-                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-2.5 py-1.5 text-xs font-bold text-white transition shadow-sm"
+                    className="inline-flex items-center gap-1 rounded-lg bg-amber-500 hover:bg-amber-400 px-3 py-1.5 text-xs font-bold text-zinc-950 transition"
                   >
                     <Download className="h-3.5 w-3.5" /> SVG Vector
                   </a>
@@ -534,7 +543,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
 
                 <button
                   onClick={() => setPlanoSeleccionado(null)}
-                  className="ml-1 p-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition"
+                  className="ml-1 p-1.5 rounded-lg bg-zinc-900 hover:bg-rose-600 border border-white/10 text-zinc-300 hover:text-white transition"
                   title={lang === 'en' ? 'Close viewer' : 'Cerrar visor'}
                 >
                   <X className="h-4 w-4" />
@@ -544,7 +553,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
 
             {/* AVISO DE MODIFICACIÓN EN OBRA SI ES LA ESCALERA */}
             {planoSeleccionado.esModificado && (
-              <div className="bg-amber-500 text-slate-950 px-4 py-2 text-xs font-bold flex items-center gap-2 shadow-inner">
+              <div className="bg-amber-500 text-zinc-950 px-4 py-2 text-xs font-semibold flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4 shrink-0" />
                 <span>
                   {lang === 'en'
@@ -554,38 +563,62 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
               </div>
             )}
 
-            {/* ÁREA DE VISUALIZACIÓN EN ALTA DEFINICIÓN */}
-            <div className="flex-1 overflow-auto p-4 bg-slate-950 flex items-center justify-center min-h-[480px]">
+            {/* ÁREA DE VISUALIZACIÓN EN ALTA DEFINICIÓN (PAN + ZOOM CON MOUSE) */}
+            <div
+              onWheel={(e) => {
+                if (planoSeleccionado?.esPdf) return;
+                e.preventDefault();
+                const delta = e.deltaY < 0 ? 0.18 : -0.18;
+                setZoomLevel((prev) => Math.min(Math.max(Number((prev + delta).toFixed(2)), 0.5), 5.0));
+              }}
+              onMouseDown={(e) => {
+                if (planoSeleccionado?.esPdf) return;
+                setIsDragging(true);
+                setDragStart({ x: e.clientX - panOffset.x, y: e.clientY - panOffset.y });
+              }}
+              onMouseMove={(e) => {
+                if (!isDragging || planoSeleccionado?.esPdf) return;
+                setPanOffset({ x: e.clientX - dragStart.x, y: e.clientY - dragStart.y });
+              }}
+              onMouseUp={() => setIsDragging(false)}
+              onMouseLeave={() => setIsDragging(false)}
+              className={`flex-1 overflow-hidden p-4 bg-[#0A0A0A] flex items-center justify-center min-h-[480px] select-none ${
+                planoSeleccionado?.esPdf ? '' : isDragging ? 'cursor-grabbing' : 'cursor-grab'
+              }`}
+            >
               <div
-                className="transition-transform duration-150 origin-center max-w-full"
+                className="origin-center max-w-full rounded-lg border border-white/15"
                 style={{
-                  transform: planoSeleccionado.esPdf ? undefined : `scale(${zoomLevel}) rotate(${rotacion}deg)`,
+                  transform: planoSeleccionado.esPdf
+                    ? undefined
+                    : `translate(${panOffset.x}px, ${panOffset.y}px) scale(${zoomLevel}) rotate(${rotacion}deg)`,
+                  transition: isDragging ? 'none' : 'transform 120ms ease-out',
                 }}
               >
                 {planoSeleccionado.esPdf && planoSeleccionado.archivoPdf ? (
                   <iframe
                     title={getTitle(planoSeleccionado)}
                     src={planoSeleccionado.archivoPdf}
-                    className="w-[88vw] max-w-5xl h-[75vh] rounded-lg bg-white border border-slate-700 shadow-2xl"
+                    className="w-[88vw] max-w-5xl h-[75vh] rounded-lg bg-white border border-white/10 shadow-2xl"
                   />
                 ) : planoSeleccionado.archivoImg ? (
                   <img
                     src={planoSeleccionado.archivoImg}
                     alt={getTitle(planoSeleccionado)}
-                    className="max-h-[78vh] w-auto object-contain rounded-lg shadow-2xl border border-slate-700 cursor-grab active:cursor-grabbing"
+                    className="max-h-[78vh] w-auto object-contain rounded-lg shadow-2xl border border-white/10 cursor-grab active:cursor-grabbing"
                   />
                 ) : (
-                  <div className="p-8 text-center text-cyan-400">
-                    <Compass className="h-16 w-16 mx-auto mb-2 opacity-50" />
+                  <div className="p-8 text-center text-amber-400">
+                    <Compass className="h-16 w-16 mx-auto mb-2 opacity-60" />
                     <p className="text-sm font-bold text-white">{getTitle(planoSeleccionado)}</p>
-                    <p className="text-xs text-slate-400">{getDesc(planoSeleccionado)}</p>
+                    <p className="text-xs text-zinc-400">{getDesc(planoSeleccionado)}</p>
                   </div>
                 )}
               </div>
             </div>
 
             {/* BARRA INFERIOR DEL VISOR */}
-            <div className="p-3 bg-slate-900 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-400">
+            <div className="p-3 bg-[#0A0A0A] border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-zinc-400">
               <span className="text-[11px] text-center sm:text-left">
                 {lang === 'en'
                   ? 'Use the zoom controls to inspect construction details, rebar schedules, and tolerances.'
@@ -593,7 +626,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
               </span>
               <button
                 onClick={() => setPlanoSeleccionado(null)}
-                className="w-full sm:w-auto rounded-lg bg-slate-800 hover:bg-slate-700 px-4 py-1.5 text-xs font-bold text-white transition"
+                className="w-full sm:w-auto rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 px-4 py-1.5 text-xs font-semibold text-white transition"
               >
                 {lang === 'en' ? 'Close Viewer' : 'Cerrar Visor'}
               </button>
@@ -605,18 +638,18 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
 
       {/* 6. MODAL PARA INSERTAR / CARGAR NUEVO PLANO */}
       {showModalSubir && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
           <div className="w-full max-w-lg rounded-2xl steel-card p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex justify-between items-start pb-3 border-b border-slate-100 mb-4">
+            <div className="flex justify-between items-start pb-3 border-b border-zinc-100 mb-4">
               <div>
-                <h3 className="text-lg font-black text-slate-900">{lang === 'en' ? 'Upload Construction Drawing' : 'Insertar Nuevo Plano Constructivo'}</h3>
-                <p className="text-xs text-slate-500">
+                <h3 className="text-lg font-bold tracking-tight text-zinc-950">{lang === 'en' ? 'Upload Construction Drawing' : 'Insertar Nuevo Plano Constructivo'}</h3>
+                <p className="text-xs text-zinc-500">
                   {lang === 'en' ? 'Add a new sheet to the project drawing repository' : 'Agrega un nuevo plano al repositorio de obra del proyecto'}
                 </p>
               </div>
               <button
                 onClick={() => setShowModalSubir(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -625,7 +658,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
             <form onSubmit={handleGuardarNuevoPlano} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold uppercase text-zinc-700 mb-1">
                     {lang === 'en' ? 'Sheet Code *' : 'Código de Plano *'}
                   </label>
                   <input
@@ -634,18 +667,18 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
                     placeholder={lang === 'en' ? 'e.g. STR-03 or ARC-03' : 'Ej. EST-03 o ARQ-03'}
                     value={nuevoCodigo}
                     onChange={(e) => setNuevoCodigo(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold uppercase focus:border-slate-800 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs font-semibold uppercase focus:border-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold uppercase text-zinc-700 mb-1">
                     {lang === 'en' ? 'Discipline *' : 'Disciplina *'}
                   </label>
                   <select
                     value={nuevaDisciplina}
                     onChange={(e) => setNuevaDisciplina(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-slate-800 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs focus:border-amber-500 focus:outline-none"
                   >
                     <option value="Estructural">{getDiscLabel('Estructural')}</option>
                     <option value="Arquitectónico">{getDiscLabel('Arquitectónico')}</option>
@@ -657,7 +690,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                <label className="block text-xs font-semibold uppercase text-zinc-700 mb-1">
                   {lang === 'en' ? 'Drawing Title *' : 'Título del Plano *'}
                 </label>
                 <input
@@ -666,49 +699,49 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
                   placeholder={lang === 'en' ? 'e.g. Foundation Plan & Grade Beam Schedule' : 'Ej. Planta de Cimentación y Despiece de Vigas'}
                   value={nuevoTitulo}
                   onChange={(e) => setNuevoTitulo(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-slate-800 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs focus:border-amber-500 focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold uppercase text-zinc-700 mb-1">
                     {lang === 'en' ? 'Revision' : 'Revisión'}
                   </label>
                   <input
                     type="text"
                     value={nuevaRevision}
                     onChange={(e) => setNuevaRevision(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-slate-800 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs focus:border-amber-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold uppercase text-zinc-700 mb-1">
                     {lang === 'en' ? 'Scale' : 'Escala'}
                   </label>
                   <input
                     type="text"
                     value={nuevaEscala}
                     onChange={(e) => setNuevaEscala(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-slate-800 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs tabular-nums focus:border-amber-500 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                <label className="block text-xs font-semibold uppercase text-zinc-700 mb-1">
                   {lang === 'en' ? 'Technical Lead / Designer' : 'Responsable Técnico / Diseñador'}
                 </label>
                 <input
                   type="text"
                   value={nuevoResponsable}
                   onChange={(e) => setNuevoResponsable(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-slate-800 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs focus:border-amber-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                <label className="block text-xs font-semibold uppercase text-zinc-700 mb-1">
                   {lang === 'en' ? 'Technical Notes / Spec' : 'Descripción o Notas Técnicas'}
                 </label>
                 <textarea
@@ -716,18 +749,18 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
                   placeholder={lang === 'en' ? 'Describe grid lines, structural details, or specs...' : 'Describe los ejes, elementos constructivos o especificaciones...'}
                   value={nuevaDescripcion}
                   onChange={(e) => setNuevaDescripcion(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-slate-800 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs focus:border-amber-500 focus:outline-none"
                 />
               </div>
 
               {/* Subir archivo imagen o PDF privado localmente */}
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                <label className="block text-xs font-semibold uppercase text-zinc-700 mb-1">
                   {lang === 'en' ? 'Local Drawing File (PNG / JPG / PDF — Private Browser Only)' : 'Archivo del Plano (Imagen o PDF — Solo Local en Navegador)'}
                 </label>
                 <div className="flex items-center gap-3 flex-wrap">
-                  <label className="flex items-center gap-2 px-3 py-2 rounded-lg border border-dashed border-slate-300 hover:bg-slate-50 cursor-pointer text-xs font-semibold text-slate-600 transition">
-                    <Upload className="h-4 w-4 text-slate-400" />
+                  <label className="flex items-center gap-2 px-3 py-2 rounded-lg border border-dashed border-zinc-300 hover:bg-zinc-50 cursor-pointer text-xs font-semibold text-zinc-600 transition">
+                    <Upload className="h-4 w-4 text-zinc-400" />
                     <span>{lang === 'en' ? 'Select image or PDF...' : 'Seleccionar imagen o PDF...'}</span>
                     <input
                       type="file"
@@ -737,30 +770,30 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
                     />
                   </label>
                   {archivoPreview && (
-                    <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
-                      <CheckCircle2 className="h-4 w-4" />{' '}
+                    <span className="text-xs font-semibold text-zinc-900 flex items-center gap-1">
+                      <CheckCircle2 className="h-4 w-4 text-amber-500" />{' '}
                       {archivoNombre || (lang === 'en' ? 'File loaded locally' : 'Archivo cargado localmente')}
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-[11px] text-zinc-500 mt-1">
                   {lang === 'en'
                     ? 'Stored locally in your browser IndexedDB. Never uploaded to public repositories.'
                     : 'Se guarda únicamente en el IndexedDB privado de tu navegador. Nunca se sube a GitHub.'}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex justify-end gap-2">
+              <div className="pt-3 border-t border-zinc-100 flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowModalSubir(false)}
-                  className="px-4 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-50 transition"
+                  className="px-4 py-2 rounded-lg border border-zinc-200 text-xs font-semibold text-zinc-600 hover:bg-zinc-50 transition"
                 >
                   {lang === 'en' ? 'Cancel' : 'Cancelar'}
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-slate-900 text-xs font-bold text-white hover:bg-slate-800 transition shadow-sm"
+                  className="px-4 py-2 rounded-lg bg-[#0A0A0A] text-xs font-semibold text-white hover:bg-amber-500 hover:text-zinc-950 transition"
                 >
                   {lang === 'en' ? 'Save Sheet to Repository' : 'Guardar Plano en Repositorio'}
                 </button>
