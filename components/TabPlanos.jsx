@@ -582,7 +582,19 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
               }}
               onMouseUp={() => setIsDragging(false)}
               onMouseLeave={() => setIsDragging(false)}
-              className={`flex-1 overflow-hidden p-4 bg-[#0A0A0A] flex items-center justify-center min-h-[480px] select-none ${
+              onTouchStart={(e) => {
+                if (planoSeleccionado?.esPdf || e.touches.length !== 1) return;
+                const t = e.touches[0];
+                setIsDragging(true);
+                setDragStart({ x: t.clientX - panOffset.x, y: t.clientY - panOffset.y });
+              }}
+              onTouchMove={(e) => {
+                if (!isDragging || planoSeleccionado?.esPdf || e.touches.length !== 1) return;
+                const t = e.touches[0];
+                setPanOffset({ x: t.clientX - dragStart.x, y: t.clientY - dragStart.y });
+              }}
+              onTouchEnd={() => setIsDragging(false)}
+              className={`flex-1 overflow-hidden p-4 bg-[#0A0A0A] flex items-center justify-center min-h-[480px] select-none touch-none ${
                 planoSeleccionado?.esPdf ? '' : isDragging ? 'cursor-grabbing' : 'cursor-grab'
               }`}
             >
