@@ -472,7 +472,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
       {/* 5. VISOR INTERACTIVO DE ULTRA ALTA DEFINICIÓN (MODAL FULLSCREEN) */}
       {planoSeleccionado && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-2 sm:p-4 backdrop-blur-md">
-          <div className="w-full max-w-6xl max-h-[96vh] flex flex-col rounded-2xl bg-[#0D0E10] border border-white/10 shadow-2xl overflow-hidden">
+          <div className="w-full max-w-6xl max-h-[96vh] flex flex-col rounded-2xl bg-[#0D0E10] border border-white/20 shadow-2xl overflow-hidden">
 
             {/* BARRA SUPERIOR DEL VISOR */}
             <div className="p-3 sm:p-4 bg-[#0A0A0A] border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white">
@@ -587,7 +587,7 @@ export default function TabPlanos({ proyectoActivo = 'proto_corporativo', isDemo
               }`}
             >
               <div
-                className="origin-center max-w-full rounded-lg border border-white/15"
+                className="origin-center max-w-full rounded-lg border border-white/25"
                 style={{
                   transform: planoSeleccionado.esPdf
                     ? undefined
