@@ -234,21 +234,21 @@ export default function ModuloComparativaCantidades({
 
       {/* CABECERA PRINCIPAL DEL MÓDULO */}
       <div className="rounded-2xl steel-card p-5 sm:p-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-zinc-100">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-xl steel-panel-dark text-white shadow-md">
+            <div className="p-3 rounded-xl bg-[#0A0A0A] text-amber-400 border border-white/10 shrink-0">
               <BarChart3 className="h-6 w-6" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+                <h2 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950">
                   {lang === 'en' ? 'Contract Quantities Balance (BOQ)' : 'Control de Cantidades de Obra'}
                 </h2>
-                <span className="inline-flex items-center gap-1 rounded-full bg-slate-200 text-slate-900 text-[10px] font-black px-2.5 py-0.5 border border-slate-400/70">
-                  <Building2 className="h-3 w-3" /> {projectBadgeLabel}
+                <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 text-zinc-800 text-[10px] font-semibold px-2.5 py-0.5 border border-zinc-200">
+                  <Building2 className="h-3 w-3 text-amber-500" /> {projectBadgeLabel}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-zinc-500 mt-0.5">
                 {lang === 'en'
                   ? 'Physical quantities tracking: Contract BOQ vs. Executed Field Logs & remaining balance'
                   : 'Comparativa de cantidades físicas: Contratadas vs. Ejecutadas y balance de saldos pendientes'}
@@ -261,21 +261,21 @@ export default function ModuloComparativaCantidades({
               href="https://jagm2000-jgmcontech.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl steel-subcard text-slate-800 hover:bg-slate-200 px-3.5 py-2 text-xs font-bold transition shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-800 hover:bg-zinc-100 px-3.5 py-2 text-xs font-semibold transition"
             >
-              <Building2 className="h-3.5 w-3.5" />
+              <Building2 className="h-3.5 w-3.5 text-amber-500" />
               <span>{lang === 'en' ? '5D Budget (Management)' : 'Ver Presupuesto 5D (Gerencia)'}</span>
-              <ExternalLink className="h-3 w-3" />
+              <ExternalLink className="h-3 w-3 text-zinc-400" />
             </a>
             <button
               onClick={exportarCSV}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-3.5 py-2 text-xs font-bold transition shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 px-3.5 py-2 text-xs font-semibold transition"
             >
               <Download className="h-4 w-4" /> {lang === 'en' ? 'Export CSV' : 'Exportar Cantidades CSV'}
             </button>
             <button
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 text-xs font-bold transition shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A0A0A] hover:bg-amber-500 hover:text-zinc-950 text-white px-3.5 py-2 text-xs font-semibold transition"
             >
               <Printer className="h-4 w-4" /> {lang === 'en' ? 'Print Balance' : 'Imprimir Balance Físico'}
             </button>
@@ -283,33 +283,33 @@ export default function ModuloComparativaCantidades({
         </div>
 
         {/* BARRA DE AVANCE FÍSICO GLOBAL */}
-        <div className="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200">
+        <div className="mt-5 p-4 rounded-xl bg-zinc-50 border border-zinc-200">
           <div className="flex justify-between items-center mb-2">
             <div>
-              <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+              <span className="text-xs font-bold text-zinc-800 uppercase tracking-wider">
                 {lang === 'en' ? 'Global Physical Progress' : 'Avance Físico Global de Actividades'}
               </span>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-zinc-500">
                 {lang === 'en'
                   ? 'Weighted average progress measured against contract BOQ items'
                   : 'Promedio de avance físico medido sobre las cantidades contractuales'}
               </p>
             </div>
             <div className="text-right">
-              <span className="text-xl sm:text-2xl font-black text-slate-900 font-mono">
+              <span className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 tabular-nums">
                 {resumenGeneral.avanceFisicoGlobal}%
               </span>
             </div>
           </div>
 
-          <div className="w-full bg-slate-200 h-3.5 rounded-full overflow-hidden p-0.5">
+          <div className="w-full bg-zinc-200 h-2.5 rounded-full overflow-hidden">
             <div
-              className="bg-gradient-to-r from-slate-800 via-slate-600 to-emerald-500 h-full rounded-full transition-all duration-500"
+              className="bg-gradient-to-r from-[#0A0A0A] via-zinc-700 to-amber-500 h-full rounded-full transition-all duration-500"
               style={{ width: `${Math.min(resumenGeneral.avanceFisicoGlobal, 100)}%` }}
             />
           </div>
 
-          <div className="flex justify-between items-center text-[11px] text-slate-500 mt-2 font-medium">
+          <div className="flex justify-between items-center text-[11px] text-zinc-500 mt-2 font-medium">
             <span>{lang === 'en' ? '0% (Mobilization)' : '0% (Inicio de Obra)'}</span>
             <span>{lang === 'en' ? 'Contract Target: 100% Built' : 'Meta Contractual: 100% Ejecutado'}</span>
           </div>
@@ -319,61 +319,61 @@ export default function ModuloComparativaCantidades({
       {/* 4 TARJETAS DE INDICADORES FÍSICOS CLAVE */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="rounded-xl steel-card p-4">
-          <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
             {lang === 'en' ? 'Total BOQ Items' : 'Total Actividades'}
           </span>
-          <div className="text-lg sm:text-xl font-black text-slate-900 mt-1 font-mono">
-            {resumenGeneral.totalItems} {lang === 'en' ? 'items' : 'ítems'}
+          <div className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 mt-1 tabular-nums">
+            {resumenGeneral.totalItems} <span className="text-xs font-semibold text-zinc-400">{lang === 'en' ? 'items' : 'ítems'}</span>
           </div>
-          <span className="text-[10px] text-slate-500 mt-0.5 block">
+          <span className="text-[11px] text-zinc-500 mt-0.5 block">
             {lang === 'en' ? 'Structured by WBS chapters' : 'Distribuidas por capítulos WBS'}
           </span>
         </div>
 
         <div className="rounded-xl steel-card p-4">
-          <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
             {lang === 'en' ? 'In Progress' : 'Actividades en Proceso'}
           </span>
-          <div className="text-lg sm:text-xl font-black text-slate-900 mt-1 font-mono">
-            {resumenGeneral.itemsEnProceso} {lang === 'en' ? 'active' : 'frentes'}
+          <div className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 mt-1 tabular-nums">
+            {resumenGeneral.itemsEnProceso} <span className="text-xs font-semibold text-zinc-400">{lang === 'en' ? 'active' : 'frentes'}</span>
           </div>
-          <span className="text-[10px] text-slate-700 font-bold mt-0.5 block">
+          <span className="text-[11px] text-zinc-600 font-medium mt-0.5 block">
             {lang === 'en' ? 'With active field progress' : 'Con avance físico activo'}
           </span>
         </div>
 
         <div className="rounded-xl steel-card p-4">
-          <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
             {lang === 'en' ? 'Completed Items' : 'Actividades Completadas'}
           </span>
-          <div className="text-lg sm:text-xl font-black text-emerald-700 mt-1 flex items-baseline gap-1.5 font-mono">
+          <div className="text-xl sm:text-2xl font-bold tracking-tight text-amber-600 mt-1 flex items-baseline gap-1.5 tabular-nums">
             {resumenGeneral.itemsCompletados}
-            <span className="text-xs font-semibold text-slate-400">/ {resumenGeneral.totalItems}</span>
+            <span className="text-xs font-semibold text-zinc-400">/ {resumenGeneral.totalItems}</span>
           </div>
-          <span className="text-[10px] text-emerald-700 font-bold mt-0.5 block">
+          <span className="text-[11px] text-zinc-600 font-medium mt-0.5 block">
             {lang === 'en' ? 'At 100% contract quantity' : 'Al 100% de la cantidad contratada'}
           </span>
         </div>
 
         <div className="rounded-xl steel-card p-4">
-          <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
             {lang === 'en' ? 'Overrun Items' : 'Mayor Cantidad de Obra'}
           </span>
-          <div className="text-lg sm:text-xl font-black text-slate-900 mt-1 flex items-baseline gap-1.5 font-mono">
-            <span className={resumenGeneral.itemsMayorCantidad > 0 ? 'text-amber-600' : 'text-slate-700'}>
+          <div className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 mt-1 flex items-baseline gap-1.5 tabular-nums">
+            <span className={resumenGeneral.itemsMayorCantidad > 0 ? 'text-rose-600' : 'text-zinc-950'}>
               {resumenGeneral.itemsMayorCantidad}
             </span>
-            <span className="text-xs font-semibold text-slate-400">{lang === 'en' ? 'items >100%' : 'ítems >100%'}</span>
+            <span className="text-xs font-semibold text-zinc-400">{lang === 'en' ? 'items >100%' : 'ítems >100%'}</span>
           </div>
-          <span className="text-[10px] text-slate-500 mt-0.5 flex items-center gap-1">
+          <span className="text-[11px] text-zinc-500 mt-0.5 flex items-center gap-1">
             {resumenGeneral.itemsMayorCantidad === 0 ? (
               <>
-                <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+                <CheckCircle2 className="h-3 w-3 text-amber-500" />
                 {lang === 'en' ? 'Within contract limits' : 'Dentro de cantidades'}
               </>
             ) : (
               <>
-                <AlertTriangle className="h-3 w-3 text-amber-600" />
+                <AlertTriangle className="h-3 w-3 text-rose-600" />
                 {lang === 'en' ? 'Requires change order' : 'Requiere acta de modificación'}
               </>
             )}
@@ -385,13 +385,13 @@ export default function ModuloComparativaCantidades({
       <div className="rounded-2xl steel-card p-5 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
             <input
               type="text"
               placeholder={lang === 'en' ? 'Search activity or item code...' : 'Buscar por actividad o ítem...'}
               value={filtroTexto}
               onChange={(e) => setFiltroTexto(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:border-slate-800 focus:outline-none"
+              className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-xs text-zinc-900 focus:border-amber-500 focus:outline-none"
             />
           </div>
 
@@ -399,7 +399,7 @@ export default function ModuloComparativaCantidades({
             <select
               value={filtroCapitulo}
               onChange={(e) => setFiltroCapitulo(e.target.value)}
-              className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-700 focus:outline-none"
+              className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs text-zinc-700 focus:border-amber-500 focus:outline-none"
             >
               <option value="todos">{lang === 'en' ? 'All Chapters' : 'Todos los Capítulos'}</option>
               {capitulosDisponibles
@@ -414,7 +414,7 @@ export default function ModuloComparativaCantidades({
             <select
               value={filtroEstado}
               onChange={(e) => setFiltroEstado(e.target.value)}
-              className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-700 focus:outline-none"
+              className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs text-zinc-700 focus:border-amber-500 focus:outline-none"
             >
               <option value="todos">{lang === 'en' ? 'All Statuses' : 'Todos los Estados'}</option>
               <option value="en_proceso">{lang === 'en' ? 'In Progress' : 'En Progreso'}</option>
@@ -425,9 +425,9 @@ export default function ModuloComparativaCantidades({
           </div>
         </div>
 
-        <div className="border border-slate-200 rounded-xl overflow-x-auto shadow-sm">
-          <table className="w-full text-left text-xs text-slate-800 min-w-[780px]">
-            <thead className="bg-slate-100 text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase border-b border-slate-200">
+        <div className="border border-zinc-200 rounded-xl overflow-x-auto">
+          <table className="w-full text-left text-xs text-zinc-800 min-w-[780px]">
+            <thead className="bg-zinc-50 text-[10px] sm:text-[11px] font-semibold text-zinc-500 uppercase tracking-wider border-b border-zinc-200">
               <tr>
                 <th className="py-2.5 px-3">{lang === 'en' ? 'Item / Activity' : 'Ítem / Actividad'}</th>
                 <th className="py-2.5 px-2 text-center">{lang === 'en' ? 'Unit' : 'Unidad'}</th>
@@ -438,10 +438,10 @@ export default function ModuloComparativaCantidades({
                 <th className="py-2.5 px-3 text-center">{lang === 'en' ? 'Status' : 'Estado'}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-zinc-100">
               {itemsFiltrados.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-slate-400">
+                  <td colSpan={7} className="py-8 text-center text-zinc-400">
                     {lang === 'en'
                       ? 'No activities match current filters.'
                       : 'No hay actividades que coincidan con los filtros aplicados.'}
@@ -449,56 +449,56 @@ export default function ModuloComparativaCantidades({
                 </tr>
               ) : (
                 itemsFiltrados.map((item) => (
-                  <tr key={item.item} className="hover:bg-slate-50 transition">
+                  <tr key={item.item} className="hover:bg-zinc-50/80 transition">
                     <td className="py-3 px-3">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono font-bold text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-700 border border-slate-200 shrink-0">
+                        <span className="font-semibold tabular-nums text-[10px] bg-zinc-100 px-1.5 py-0.5 rounded text-zinc-700 border border-zinc-200 shrink-0">
                           {item.item}
                         </span>
-                        <span className="font-semibold text-slate-900 leading-snug">
+                        <span className="font-semibold text-zinc-950 leading-snug">
                           {localizeActivity(item.actividad, lang)}
                         </span>
                       </div>
-                      <span className="text-[10px] text-slate-400 block mt-0.5 pl-6">
+                      <span className="text-[10px] text-zinc-400 block mt-0.5 pl-6">
                         {localizeChapter(item.capitulo, lang)}
                       </span>
                     </td>
 
-                    <td className="py-3 px-2 text-center font-mono font-bold text-slate-600">
+                    <td className="py-3 px-2 text-center font-semibold text-zinc-600">
                       {unitLabel(item.unidad)}
                     </td>
 
-                    <td className="py-3 px-3 text-right font-mono font-bold text-slate-700">
+                    <td className="py-3 px-3 text-right font-semibold tabular-nums text-zinc-700">
                       {formatQty(item.contratado, item.unidad)}
                     </td>
 
-                    <td className="py-3 px-3 text-right font-mono font-bold text-slate-900">
+                    <td className="py-3 px-3 text-right font-bold tabular-nums text-zinc-950">
                       {formatQty(item.ejecutado, item.unidad)}
                     </td>
 
-                    <td className="py-3 px-3 text-right font-mono text-slate-600">
+                    <td className="py-3 px-3 text-right tabular-nums text-zinc-600">
                       {formatQty(item.saldo, item.unidad)}
                     </td>
 
                     <td className="py-3 px-3">
                       <div className="flex items-center gap-2">
-                        <div className="flex-1 bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div className="flex-1 bg-zinc-200 h-2 rounded-full overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
                               item.porcentaje > 100
-                                ? 'bg-amber-500'
+                                ? 'bg-rose-600'
                                 : item.porcentaje >= 99
-                                ? 'bg-emerald-500'
+                                ? 'bg-amber-500'
                                 : item.porcentaje > 0
-                                ? 'bg-slate-800'
+                                ? 'bg-[#0A0A0A]'
                                 : 'bg-transparent'
                             }`}
                             style={{ width: `${Math.min(item.porcentaje, 100)}%` }}
                           />
                         </div>
                         <span
-                          className={`text-[11px] font-mono font-bold min-w-[38px] text-right ${
-                            item.porcentaje > 100 ? 'text-amber-600' : 'text-slate-700'
+                          className={`text-[11px] font-bold tabular-nums min-w-[38px] text-right ${
+                            item.porcentaje > 100 ? 'text-rose-600' : item.porcentaje >= 99 ? 'text-amber-600' : 'text-zinc-700'
                           }`}
                         >
                           {item.porcentaje}%
@@ -508,22 +508,22 @@ export default function ModuloComparativaCantidades({
 
                     <td className="py-3 px-3 text-center">
                       {item.estado === 'completado' && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                          <CheckCircle2 className="h-3 w-3" /> 100% OK
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                          <CheckCircle2 className="h-3 w-3 text-amber-500" /> 100% OK
                         </span>
                       )}
                       {item.estado === 'en_proceso' && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-900">
-                          <TrendingUp className="h-3 w-3" /> {lang === 'en' ? 'Active' : 'En Curso'}
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#0A0A0A] text-white">
+                          <TrendingUp className="h-3 w-3 text-amber-400" /> {lang === 'en' ? 'Active' : 'En Curso'}
                         </span>
                       )}
                       {item.estado === 'sobrecosto' && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">
                           <AlertTriangle className="h-3 w-3" /> &gt;100% {lang === 'en' ? 'Overrun' : 'Mayor Cant.'}
                         </span>
                       )}
                       {item.estado === 'sin_iniciar' && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-zinc-100 text-zinc-500 border border-zinc-200">
                           {lang === 'en' ? 'Pending' : 'Pendiente'}
                         </span>
                       )}

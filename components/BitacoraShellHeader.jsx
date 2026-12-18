@@ -73,12 +73,12 @@ export default function BitacoraShellHeader({
   return (
     <header className="space-y-3 no-print">
       {/* Slim Utility & Breadcrumb Row */}
-      <div className="topbar-utility flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80">
+      <div className="topbar-utility flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-zinc-200/80">
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={onOpenMenuMobile}
-            className="lg:hidden topbar-pill inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700"
+            className="lg:hidden topbar-pill inline-flex items-center gap-1.5 bg-white hover:bg-zinc-100 border border-zinc-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-700"
           >
             <Menu className="w-3.5 h-3.5" />
             <span>{isEn ? 'Modules' : 'Módulos'}</span>
@@ -97,7 +97,7 @@ export default function BitacoraShellHeader({
                   ? 'Hide Sidebar'
                   : 'Ocultar panel lateral'
               }
-              className="hidden lg:inline-flex topbar-pill items-center justify-center bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 p-1.5 rounded-lg transition-colors"
+              className="hidden lg:inline-flex topbar-pill items-center justify-center bg-white hover:bg-zinc-100 border border-zinc-200 text-zinc-600 p-1.5 rounded-lg transition-colors"
             >
               {sidebarCollapsed ? (
                 <PanelLeftOpen className="w-3.5 h-3.5" />
@@ -108,12 +108,12 @@ export default function BitacoraShellHeader({
           )}
 
           <div className="flex items-center gap-1.5 text-xs min-w-0">
-            <span className="hidden sm:inline font-medium text-slate-400">
+            <span className="hidden sm:inline font-medium text-zinc-400">
               {groupTitle}
             </span>
-            <ChevronRight className="hidden sm:inline w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-900 dark:text-slate-100 truncate">
-              <ActiveIcon className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+            <ChevronRight className="hidden sm:inline w-3.5 h-3.5 text-zinc-400 shrink-0" />
+            <span className="inline-flex items-center gap-1.5 font-semibold text-zinc-950 dark:text-zinc-100 truncate">
+              <ActiveIcon className="w-3.5 h-3.5 text-amber-500 shrink-0" />
               <span className="truncate">{activeItem.label}</span>
             </span>
           </div>
@@ -439,13 +439,13 @@ export default function BitacoraShellHeader({
           onChangeTab?.(steps[idx].tab);
         };
         return (
-          <div className="rounded-2xl border border-amber-300 bg-white dark:bg-slate-900/95 dark:border-amber-800/70 p-4 shadow-md space-y-3">
+          <div className="rounded-2xl border border-amber-500/40 bg-white dark:bg-[#111113] dark:border-amber-500/30 p-4 shadow-sm space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-black uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-full bg-[#0A0A0A] text-amber-400 text-[10px] font-bold uppercase tracking-wider tabular-nums">
                   {isEn ? `Step ${curr.num} / ${steps.length}` : `Paso ${curr.num} de ${steps.length}`}
                 </span>
-                <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                <span className="text-xs font-bold text-zinc-950 dark:text-white">
                   {curr.title}
                 </span>
               </div>
@@ -456,12 +456,12 @@ export default function BitacoraShellHeader({
                     type="button"
                     onClick={() => jumpTo(idx)}
                     title={s.title}
-                    className={`w-6 h-6 rounded-full text-[10px] font-black transition-all ${
+                    className={`w-6 h-6 rounded-full text-[10px] font-bold tabular-nums transition-all ${
                       idx === tourStepIdx
-                        ? 'bg-amber-600 text-white scale-105 shadow-xs'
+                        ? 'bg-amber-500 text-zinc-950 scale-105'
                         : activeTab === s.tab
-                        ? 'bg-amber-100 text-amber-800 border border-amber-300'
-                        : 'bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+                        ? 'bg-amber-50 text-amber-800 border border-amber-300'
+                        : 'bg-zinc-100 text-zinc-500 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300'
                     }`}
                   >
                     {s.num}
@@ -470,7 +470,7 @@ export default function BitacoraShellHeader({
                 <button
                   type="button"
                   onClick={() => setGuideOpen(false)}
-                  className="ml-1 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                  className="ml-1 p-1 rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100"
                   aria-label="Cerrar guía"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -480,9 +480,9 @@ export default function BitacoraShellHeader({
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center text-xs">
               <div className="md:col-span-8 space-y-1">
-                <p className="text-slate-700 dark:text-slate-200 leading-relaxed">{curr.what}</p>
-                <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-400">
-                  👉 {isEn ? 'What to try here:' : 'Qué probar ahora:'} {curr.tryIt}
+                <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">{curr.what}</p>
+                <p className="text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+                  → {isEn ? 'What to try here:' : 'Qué probar ahora:'} {curr.tryIt}
                 </p>
               </div>
               <div className="md:col-span-4 flex items-center justify-end gap-2">
@@ -490,7 +490,7 @@ export default function BitacoraShellHeader({
                   type="button"
                   disabled={tourStepIdx === 0}
                   onClick={() => jumpTo(Math.max(0, tourStepIdx - 1))}
-                  className="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-700 dark:border-slate-700 dark:text-slate-200 font-bold text-[11px] disabled:opacity-40 hover:bg-slate-50"
+                  className="px-3 py-1.5 rounded-xl border border-zinc-200 text-zinc-700 dark:border-zinc-700 dark:text-zinc-200 font-semibold text-[11px] disabled:opacity-40 hover:bg-zinc-50"
                 >
                   ← {isEn ? 'Back' : 'Anterior'}
                 </button>
@@ -498,7 +498,7 @@ export default function BitacoraShellHeader({
                   <button
                     type="button"
                     onClick={() => jumpTo(tourStepIdx + 1)}
-                    className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-[11px] shadow-xs"
+                    className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-[11px]"
                   >
                     {isEn ? 'Next Step →' : 'Siguiente paso →'}
                   </button>
@@ -506,7 +506,7 @@ export default function BitacoraShellHeader({
                   <button
                     type="button"
                     onClick={() => setGuideOpen(false)}
-                    className="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-[11px]"
+                    className="px-3.5 py-1.5 rounded-xl bg-[#0A0A0A] hover:bg-amber-500 hover:text-zinc-950 text-white font-bold text-[11px] transition-colors"
                   >
                     {isEn ? 'Finish Tour ✓' : 'Finalizar Tour ✓'}
                   </button>

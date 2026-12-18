@@ -1098,13 +1098,24 @@ export default function Home() {
       )}
 
       {/* ENCABEZADO OFICIAL DE IMPRESIÓN */}
-      <div className="hidden print-only text-center mb-6 border-b pb-4">
-        <h2 className="text-xl font-bold uppercase text-slate-900">
-          {lang === 'en' ? 'Official Daily Field Log & Site Report' : 'Acta y Memoria de Bitácora Diaria de Obra'}
-        </h2>
-        <p className="text-xs text-slate-600">
-          {lang === 'en' ? 'PROJECT' : 'PROYECTO'}: {proyectoActualInfo.tituloBanner} • {proyectoActualInfo.subtitulo1Label.toUpperCase()}: {proyectoActualInfo.subtitulo1Valor} • {proyectoActualInfo.subtitulo2Label.toUpperCase()}: {proyectoActualInfo.subtitulo2Valor}
-        </p>
+      <div className="hidden print-only mb-6 border-b-2 border-[#0A0A0A] pb-4">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <img src="/logo-mark.png" alt="JGM ConTech" className="w-10 h-10 rounded-lg border border-zinc-200" />
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-amber-600">JGM CONTECH • BITÁCORA DE CAMPO</div>
+              <h2 className="text-lg font-bold uppercase text-zinc-950 leading-tight">
+                {lang === 'en' ? 'Official Daily Field Log & Site Report' : 'Acta y Memoria de Bitácora Diaria de Obra'}
+              </h2>
+            </div>
+          </div>
+          <div className="text-right text-[11px] text-zinc-600">
+            <div className="font-semibold text-zinc-950">{proyectoActualInfo.tituloBanner}</div>
+            <div>
+              {proyectoActualInfo.subtitulo1Label}: {proyectoActualInfo.subtitulo1Valor} • {proyectoActualInfo.subtitulo2Label}: {proyectoActualInfo.subtitulo2Valor}
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* CABECERA MINIMALISTA */}
@@ -1230,7 +1241,7 @@ export default function Home() {
                 )}
               </select>
               {esResidencialProyecto && !isDemo && (
-                <p className="mt-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-2 py-1">
+                <p className="mt-1.5 text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2 py-1">
                   {lang === 'en' ? 'Sync tag:' : 'Etiqueta BIM:'}{' '}
                   <code>{esResidencialFrente ? `[proto_residencial] [${residencialRoomTag}]` : '[proto_residencial]'}</code>
                 </p>
@@ -1248,7 +1259,7 @@ export default function Home() {
               value={actividadSeleccionada}
               onChange={handleSelectActividad}
               required
-              className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-800 font-medium text-slate-900"
+              className="w-full rounded-lg border border-zinc-200 px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 font-medium text-zinc-950"
             >
               <option value="" disabled>
                 {lang === 'en'
@@ -1277,22 +1288,22 @@ export default function Home() {
 
           {/* 1. SEMÁFORO Y CONTROL DE SOBRECOSTO */}
           {actividadSeleccionada && (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <div className="flex justify-between items-center text-xs font-bold text-slate-700 mb-2">
+            <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+              <div className="flex justify-between items-center text-xs font-semibold text-zinc-700 mb-2">
                 <span>
                   {lang === 'en' ? 'Cumulative Executed:' : 'Acumulado Ejecutado:'}{' '}
-                  <strong className="text-slate-900">
+                  <strong className="text-zinc-950 tabular-nums">
                     {formatQty(acumuladoActual, unidadActividad)} {unitLabel(unidadActividad)}
                   </strong>{' '}
-                  {lang === 'en' ? 'of' : 'de'} {formatQty(metaActual, unidadActividad)} {unitLabel(unidadActividad)}
+                  {lang === 'en' ? 'of' : 'de'} <span className="tabular-nums">{formatQty(metaActual, unidadActividad)} {unitLabel(unidadActividad)}</span>
                 </span>
                 <span
-                  className={`px-2 py-0.5 rounded font-black ${
+                  className={`px-2 py-0.5 rounded font-bold tabular-nums ${
                     pctProyectado > 100
                       ? 'bg-rose-100 text-rose-800'
                       : pctProyectado >= 85
                       ? 'bg-amber-100 text-amber-800'
-                      : 'bg-emerald-100 text-emerald-800'
+                      : 'bg-zinc-900 text-white'
                   }`}
                 >
                   {pctProyectado.toFixed(1)}%
@@ -1300,14 +1311,14 @@ export default function Home() {
               </div>
 
               {/* BARRA DE PROGRESO */}
-              <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mb-3">
+              <div className="w-full bg-zinc-200 h-2 rounded-full overflow-hidden mb-3">
                 <div
                   className={`h-full transition-all duration-300 rounded-full ${
                     pctProyectado > 100
                       ? 'bg-rose-600'
                       : pctProyectado >= 85
                       ? 'bg-amber-500'
-                      : 'bg-emerald-500'
+                      : 'bg-[#0A0A0A]'
                   }`}
                   style={{ width: `${Math.min(pctProyectado, 100)}%` }}
                 />
@@ -1320,15 +1331,15 @@ export default function Home() {
                   <div>
                     <strong>{lang === 'en' ? 'OVERRUN / CHANGE ORDER ALERT:' : 'ALERTA DE MAYOR CANTIDAD / ADICIONAL:'}</strong>{' '}
                     {lang === 'en' ? 'Projected total' : 'Totalizará'}{' '}
-                    <strong>
+                    <strong className="tabular-nums">
                       {formatQty(totalProyectado, unidadActividad)} {unitLabel(unidadActividad)} ({pctProyectado.toFixed(1)}%)
                     </strong>
                     . {lang === 'en' ? 'Exceeds contracted target by' : 'Supera la meta contratada en'} +{formatQty(excesoCantidad, unidadActividad)} {unitLabel(unidadActividad)}.
                   </div>
                 </div>
               ) : (
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-700">
+                  <CheckCircle2 className="h-4 w-4 text-amber-500" />
                   <span>
                     {lang === 'en'
                       ? `Within contract: ${formatQty(metaActual - totalProyectado, unidadActividad)} ${unitLabel(unidadActividad)} remaining.`
@@ -1344,7 +1355,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setShowCalc(!showCalc)}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-slate-900 border border-dashed border-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-50 transition"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-700 hover:text-zinc-950 border border-dashed border-zinc-300 px-3 py-1.5 rounded-lg hover:bg-zinc-50 transition"
             >
               <Ruler className="h-3.5 w-3.5" />
               {showCalc
@@ -1423,8 +1434,8 @@ export default function Home() {
           {/* CANTIDAD NETA Y DESPERDICIO */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                <Layers className="h-3.5 w-3.5 text-emerald-600" />
+              <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">
+                <Layers className="h-3.5 w-3.5 text-amber-500" />
                 {lang === 'en'
                   ? `Net Executed Today (${unitLabel(unidadActividad)})`
                   : `Cantidad Neta Ejecutada Hoy (${unitLabel(unidadActividad)})`}
@@ -1438,7 +1449,7 @@ export default function Home() {
                 placeholder={lang === 'en' ? 'e.g. 15.50' : 'Ej. 15.50'}
                 inputMode="decimal"
                 required
-                className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base font-bold text-slate-900 focus:border-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-800"
+                className="w-full rounded-lg border border-zinc-200 px-3 py-2.5 text-base font-bold text-zinc-950 tabular-nums focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
               />
             </div>
 
@@ -1516,20 +1527,20 @@ export default function Home() {
           </div>
 
           {/* SECCIÓN DE REGISTRO FOTOGRÁFICO DE OBRA CON ESTAMPADO FORENSE GPS */}
-          <div className="rounded-xl border border-slate-200 p-4 bg-slate-50/50 space-y-3">
+          <div className="rounded-xl border border-zinc-200 p-4 bg-zinc-50/50 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                <Camera className="h-4 w-4 text-emerald-600" />{' '}
+              <h3 className="text-xs font-bold text-zinc-800 uppercase tracking-wider flex items-center gap-1.5">
+                <Camera className="h-4 w-4 text-amber-500" />{' '}
                 {lang === 'en' ? 'Forensic Photo Documentation' : 'Registro Fotográfico Forense'}
               </h3>
-              <label className="inline-flex items-center gap-1.5 cursor-pointer text-[10px] font-bold text-slate-700 bg-white border border-slate-200 px-2.5 py-1 rounded-lg hover:bg-slate-50 transition">
+              <label className="inline-flex items-center gap-1.5 cursor-pointer text-[10px] font-semibold text-zinc-700 bg-white border border-zinc-200 px-2.5 py-1 rounded-lg hover:bg-zinc-50 transition">
                 <input
                   type="checkbox"
                   checked={estamparGPS}
                   onChange={(e) => setEstamparGPS(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                  className="h-3.5 w-3.5 rounded border-zinc-300 text-amber-500 focus:ring-amber-500 accent-amber-500"
                 />
-                <MapPin className="h-3 w-3 text-emerald-600" />
+                <MapPin className="h-3 w-3 text-amber-500" />
                 <span>
                   {lang === 'en'
                     ? 'Stamp GPS Coordinates & Forensic Date'
@@ -1539,12 +1550,12 @@ export default function Home() {
             </div>
 
             {!fotoPreview ? (
-              <label className="flex flex-col items-center justify-center p-4 border-2 border-dashed border-slate-300 rounded-xl bg-white hover:bg-slate-50 cursor-pointer transition group">
-                <Camera className="h-7 w-7 text-slate-400 group-hover:text-slate-600 mb-1.5" />
-                <span className="text-xs font-bold text-slate-700">
+              <label className="flex flex-col items-center justify-center p-4 border-2 border-dashed border-zinc-300 rounded-xl bg-white hover:bg-zinc-50 cursor-pointer transition group">
+                <Camera className="h-7 w-7 text-zinc-400 group-hover:text-amber-500 mb-1.5 transition-colors" />
+                <span className="text-xs font-semibold text-zinc-700">
                   {lang === 'en' ? 'Take photo or upload site evidence' : 'Tomar foto o subir evidencia'}
                 </span>
-                <span className="text-[10px] text-slate-400 mt-0.5">
+                <span className="text-[10px] text-zinc-400 mt-0.5">
                   {lang === 'en'
                     ? 'JPG / PNG automatically compressed for mobile upload'
                     : 'JPG, PNG optimizado automáticamente para celular'}
@@ -1558,16 +1569,16 @@ export default function Home() {
                 />
               </label>
             ) : (
-              <div className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200">
-                <div className="relative h-16 w-16 rounded-lg overflow-hidden border border-slate-300 shrink-0 bg-slate-900">
+              <div className="flex items-center gap-3 p-3 bg-white rounded-xl border border-zinc-200">
+                <div className="relative h-16 w-16 rounded-lg overflow-hidden border border-zinc-200 shrink-0 bg-[#0A0A0A]">
                   <img src={fotoPreview} alt="Preview" className="h-full w-full object-cover" />
                 </div>
                 <div className="flex-1 min-w-0 text-xs">
-                  <div className="flex items-center gap-1.5 text-emerald-700 font-bold">
-                    <CheckCircle2 className="h-3.5 w-3.5" />{' '}
+                  <div className="flex items-center gap-1.5 text-zinc-900 font-semibold">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-amber-500" />{' '}
                     {lang === 'en' ? 'Photo ready to attach' : 'Foto lista para adjuntar'}
                   </div>
-                  <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                  <p className="text-[11px] text-zinc-500 truncate mt-0.5">
                     {fotoInfo?.nombre || (lang === 'en' ? 'Field photo' : 'Foto de campo')} • {fotoInfo?.kb || 50} KB ({lang === 'en' ? 'compressed' : 'comprimida'})
                   </p>
                 </div>
@@ -1736,61 +1747,61 @@ export default function Home() {
                 >
                   {/* Cabecera Tarjeta Móvil */}
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                    <span className="font-semibold text-zinc-950 flex items-center gap-1.5 tabular-nums">
+                      <Calendar className="h-3.5 w-3.5 text-zinc-400" />
                       {item.fecha || '-'}
                     </span>
 
                     {item.isOffline ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
                         <Clock className="h-3 w-3" /> Offline
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-                        <CheckCircle2 className="h-3 w-3" /> {isDemo ? (lang === 'en' ? 'Demo QA' : 'Demo OK') : lang === 'en' ? 'Synced' : 'Nube OK'}
+                      <span className="inline-flex items-center gap-1 rounded-md bg-zinc-100 border border-zinc-200 px-2 py-0.5 text-[10px] font-semibold text-zinc-700">
+                        <CheckCircle2 className="h-3 w-3 text-amber-500" /> {isDemo ? (lang === 'en' ? 'Demo QA' : 'Demo OK') : lang === 'en' ? 'Synced' : 'Nube OK'}
                       </span>
                     )}
                   </div>
 
                   {/* Actividad */}
                   <div>
-                    <h3 className="text-xs font-bold text-slate-900 leading-snug">
+                    <h3 className="text-xs font-semibold text-zinc-950 leading-snug">
                       {renderActivityLabel(item.actividad)}
                     </h3>
                     {item.observaciones && (
-                      <p className="text-[11px] text-slate-500 mt-1">
+                      <p className="text-[11px] text-zinc-500 mt-1">
                         {localizeBitacoraObservacion(item.observaciones, lang)}
                       </p>
                     )}
                   </div>
 
                   {/* Métricas: Cantidad y Desperdicio */}
-                  <div className="flex items-center justify-between bg-slate-50 p-2 rounded-lg text-xs border border-slate-100">
+                  <div className="flex items-center justify-between bg-zinc-50 p-2 rounded-lg text-xs border border-zinc-200/70">
                     <div>
-                      <span className="text-[10px] text-slate-400 block uppercase font-bold">
+                      <span className="text-[10px] text-zinc-400 block uppercase font-semibold">
                         {lang === 'en' ? 'Executed' : 'Ejecutado'}
                       </span>
-                      <strong className="text-slate-900 font-black">
+                      <strong className="text-zinc-950 font-bold tabular-nums">
                         {formatQty(item.cantidad, item.unidad)} {unitLabel(item.unidad)}
                       </strong>
                     </div>
 
                     <div className="text-right">
-                      <span className="text-[10px] text-slate-400 block uppercase font-bold">
+                      <span className="text-[10px] text-zinc-400 block uppercase font-semibold">
                         {lang === 'en' ? 'Waste' : 'Desperdicio'}
                       </span>
-                      <span className="text-slate-700 font-semibold">{item.desperdicio || 0}%</span>
+                      <span className="text-zinc-700 font-semibold tabular-nums">{item.desperdicio || 0}%</span>
                     </div>
                   </div>
 
                   {/* Evidencia Fotográfica en Móvil */}
-                  <div className="pt-1 flex items-center justify-between border-t border-slate-100">
+                  <div className="pt-1 flex items-center justify-between border-t border-zinc-100">
                     {tieneFoto ? (
                       <div className="flex items-center gap-2">
                         <img 
                           src={fotoUrl} 
                           alt="Miniatura" 
-                          className="h-10 w-10 rounded-lg object-cover border border-slate-300 shrink-0" 
+                          className="h-10 w-10 rounded-lg object-cover border border-zinc-200 shrink-0" 
                         />
                         <button
                           type="button"
@@ -1801,14 +1812,14 @@ export default function Home() {
                               foto: fotoUrl
                             });
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200 transition"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-xs border border-amber-200 transition"
                         >
-                          <Camera className="h-3.5 w-3.5" /> {lang === 'en' ? 'View Evidence' : 'Ver Evidencia'}
+                          <Camera className="h-3.5 w-3.5 text-amber-600" /> {lang === 'en' ? 'View Evidence' : 'Ver Evidencia'}
                         </button>
                       </div>
                     ) : (
-                      <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-dashed border-slate-300 text-slate-600 hover:bg-slate-50 font-bold text-xs cursor-pointer transition">
-                        <Camera className="h-3.5 w-3.5 text-slate-400" />
+                      <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-dashed border-zinc-300 text-zinc-600 hover:bg-zinc-50 font-semibold text-xs cursor-pointer transition">
+                        <Camera className="h-3.5 w-3.5 text-zinc-400" />
                         <span>{lang === 'en' ? '+ Attach Photo' : '+ Adjuntar Foto'}</span>
                         <input
                           type="file"
@@ -1820,7 +1831,7 @@ export default function Home() {
                       </label>
                     )}
 
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-[10px] text-zinc-400 tabular-nums">
                       ID #{item.id}
                     </span>
                   </div>
@@ -1864,27 +1875,27 @@ export default function Home() {
                   const fotoUrl = item.foto || ev?.foto || ev?.fotoSrc;
 
                   return (
-                    <tr key={item.id} className="hover:bg-slate-50/70 transition">
-                      <td className="py-2.5 px-2.5 font-semibold text-slate-900 whitespace-nowrap">
+                    <tr key={item.id} className="hover:bg-zinc-50/70 transition">
+                      <td className="py-2.5 px-2.5 font-semibold text-zinc-950 whitespace-nowrap tabular-nums">
                         {item.fecha || '-'}
                       </td>
-                      <td className="py-2.5 px-2.5 text-slate-800 font-medium">
+                      <td className="py-2.5 px-2.5 text-zinc-800 font-medium">
                         <div>{renderActivityLabel(item.actividad)}</div>
                         {item.observaciones && (
-                          <div className="text-[11px] text-slate-500 mt-0.5">
+                          <div className="text-[11px] text-zinc-500 mt-0.5">
                             {localizeBitacoraObservacion(item.observaciones, lang)}
                           </div>
                         )}
                       </td>
                       <td className="py-2.5 px-2 whitespace-nowrap">
-                        <span className="rounded bg-slate-100 border border-slate-200 px-1.5 py-0.5 font-bold text-slate-700 text-[10px]">
+                        <span className="rounded bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 font-semibold text-zinc-700 text-[10px]">
                           {unitLabel(item.unidad)}
                         </span>
                       </td>
-                      <td className="py-2.5 px-2.5 text-right font-bold text-slate-900 whitespace-nowrap tabular-nums">
+                      <td className="py-2.5 px-2.5 text-right font-bold text-zinc-950 whitespace-nowrap tabular-nums">
                         {formatQty(item.cantidad, item.unidad)}
                       </td>
-                      <td className="py-2.5 px-2 text-center text-slate-500 whitespace-nowrap">
+                      <td className="py-2.5 px-2 text-center text-zinc-500 whitespace-nowrap tabular-nums">
                         {item.desperdicio || 0}%
                       </td>
                       <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
@@ -2010,14 +2021,19 @@ export default function Home() {
         />
       )}
 
-      <footer className="mt-6 text-center text-[11px] text-slate-400 no-print">
-        {isDemo
-          ? lang === 'en'
-            ? 'JGM ConTech • ISO 19650 BIM 4D/5D Field Operations Showcase'
-            : 'JGM ConTech • Plataforma Showcase de Control de Obra BIM 4D/5D'
-          : lang === 'en'
-          ? 'JGM ConTech • Civil Project Controls & Field Operations'
-          : 'JGM ConTech • Sistema de Control de Obra Civil'}
+      <footer className="mt-8 pt-4 pb-3 border-t border-zinc-200/80 text-center space-y-1 no-print">
+        <p className="text-[11px] font-bold text-zinc-700">
+          © 2026 Juan González Mendoza · JGM ConTech · Todos los derechos reservados.
+        </p>
+        <p className="text-[10.5px] text-zinc-500">
+          {isDemo
+            ? lang === 'en'
+              ? 'JGM ConTech • ISO 19650 BIM 4D/5D Field Operations Showcase'
+              : 'JGM ConTech • Plataforma Showcase de Control de Obra BIM 4D/5D'
+            : lang === 'en'
+            ? 'JGM ConTech • Civil Project Controls & Field Operations'
+            : 'JGM ConTech • Sistema de Control de Obra Civil'}
+        </p>
       </footer>
 
       </main>

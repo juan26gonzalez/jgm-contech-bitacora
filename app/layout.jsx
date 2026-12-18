@@ -25,7 +25,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#0B1F3A',
+  themeColor: '#0A0A0A',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
@@ -37,7 +37,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased flex flex-col justify-between">
+      <body className="min-h-screen bg-[#FAFAFA] text-zinc-950 antialiased flex flex-col justify-between">
         <Providers>{children}</Providers>
       </body>
     </html>

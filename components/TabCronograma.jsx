@@ -562,29 +562,29 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
       const desviacion = pctReal - pctProgramado;
       let estado = 'por_iniciar';
       let estadoLabel = lang === 'en' ? 'Not Started' : 'Por Iniciar';
-      let colorClass = 'bg-slate-100 text-slate-700 border-slate-300';
-      let dotColor = 'bg-slate-400';
+      let colorClass = 'bg-zinc-100 text-zinc-600 border-zinc-200';
+      let dotColor = 'bg-zinc-400';
 
       if (pctReal >= 100) {
         estado = 'completada';
         estadoLabel = lang === 'en' ? 'Completed' : 'Completada';
-        colorClass = 'bg-emerald-50 text-emerald-800 border-emerald-300';
-        dotColor = 'bg-emerald-500';
+        colorClass = 'bg-amber-50 text-amber-900 border-amber-300';
+        dotColor = 'bg-amber-500';
       } else if (pctReal > 0 || pctProgramado > 0) {
         if (desviacion >= -5) {
           estado = 'en_tiempo';
           estadoLabel = lang === 'en' ? 'On Schedule' : 'Al Día / En Tiempo';
-          colorClass = 'bg-slate-200 text-slate-900 border-slate-400';
-          dotColor = 'bg-slate-700';
+          colorClass = 'bg-zinc-100 text-zinc-900 border-zinc-300';
+          dotColor = 'bg-[#0A0A0A]';
         } else if (desviacion >= -15) {
           estado = 'en_atencion';
           estadoLabel = lang === 'en' ? 'Moderate Alert' : 'Alerta Moderada';
-          colorClass = 'bg-amber-50 text-amber-800 border-amber-300';
+          colorClass = 'bg-amber-50 text-amber-800 border-amber-200';
           dotColor = 'bg-amber-500';
         } else {
           estado = 'retrasada';
           estadoLabel = lang === 'en' ? 'Delayed (Critical)' : 'Atrasada (Ruta Crítica)';
-          colorClass = 'bg-rose-50 text-rose-800 border-rose-300';
+          colorClass = 'bg-rose-50 text-rose-800 border-rose-200';
           dotColor = 'bg-rose-600 animate-pulse';
         }
       }
@@ -705,17 +705,17 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
     <div className="space-y-6">
       {/* 1. TARJETA CABECERA DE CONTROL DE CRONOGRAMA */}
       <div className="rounded-2xl steel-card p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-zinc-100">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="p-2 rounded-lg bg-slate-900 text-white">
+            <div className="flex items-center gap-3">
+              <span className="p-2.5 rounded-xl bg-[#0A0A0A] text-amber-400 border border-white/10 shrink-0">
                 <CalendarDays className="h-5 w-5" />
               </span>
-              <h2 className="text-xl font-bold text-slate-900">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950">
                 {lang === 'en' ? 'Project Schedule & 4D Control' : 'Cronograma de Obra y Control 4D'} — {demoMode ? 'Residencial Pórtico 2N + Balcón' : proyectoActivo === 'proto_residencial' ? 'Vivienda Prototipo BIM 1.1' : 'Edificio Modelo 3 Niveles'}
               </h2>
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-zinc-500 mt-1.5">
               {lang === 'en'
                 ? `Field Control Platform • Live Sync with Daily Field Log & MS Project (${cronogramaSource.length} activities)`
                 : `Plataforma del Residente de Obra • Sincronización en Tiempo Real con Bitácora y MS Project (${cronogramaSource.length} actividades)`}
@@ -725,7 +725,7 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
           <div className="flex items-center gap-2 flex-wrap">
             <button
               onClick={exportarCronogramaCSV}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition"
             >
               <Download className="h-3.5 w-3.5" /> {lang === 'en' ? 'Export Schedule (CSV)' : 'Exportar Cronograma (CSV)'}
             </button>
@@ -735,42 +735,42 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
         {/* 2. KPIS EJECUTIVOS DEL RESIDENTE */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-5">
           {/* KPI 1: Avance Real */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-500 mb-1">
+          <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-4">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-zinc-500 mb-1 uppercase tracking-wider">
               <span>{lang === 'en' ? 'ACTUAL PHYSICAL PROGRESS' : 'AVANCE FÍSICO REAL'}</span>
-              <TrendingUp className="h-4 w-4 text-emerald-600" />
+              <TrendingUp className="h-4 w-4 text-amber-500" />
             </div>
-            <div className="text-2xl font-black text-slate-900">
+            <div className="text-2xl font-bold tracking-tight text-zinc-950 tabular-nums">
               {kpis.globalReal.toFixed(1)}%
             </div>
-            <div className="mt-2 w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+            <div className="mt-2 w-full bg-zinc-200 h-2 rounded-full overflow-hidden">
               <div
-                className="h-full bg-emerald-500 transition-all duration-500"
+                className="h-full bg-amber-500 transition-all duration-500 rounded-full"
                 style={{ width: `${Math.min(kpis.globalReal, 100)}%` }}
               />
             </div>
-            <span className="text-[11px] text-slate-500 mt-1 block">
-              {lang === 'en' ? 'Planned to date:' : 'Programado a hoy:'} <strong>{kpis.globalProg.toFixed(1)}%</strong>
+            <span className="text-[11px] text-zinc-500 mt-1.5 block tabular-nums">
+              {lang === 'en' ? 'Planned to date:' : 'Programado a hoy:'} <strong className="text-zinc-800">{kpis.globalProg.toFixed(1)}%</strong>
             </span>
           </div>
 
           {/* KPI 2: Índice de Desempeño SPI */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-500 mb-1">
+          <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-4">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-zinc-500 mb-1 uppercase tracking-wider">
               <span>{lang === 'en' ? 'SPI INDEX (4D)' : 'ÍNDICE SPI (4D)'}</span>
-              <Target className="h-4 w-4 text-slate-700" />
+              <Target className="h-4 w-4 text-zinc-700" />
             </div>
-            <div className={`text-2xl font-black ${kpis.spi >= 0.98 ? 'text-emerald-700' : kpis.spi >= 0.85 ? 'text-amber-600' : 'text-rose-600'}`}>
+            <div className={`text-2xl font-bold tracking-tight tabular-nums ${kpis.spi >= 0.98 ? 'text-zinc-950' : kpis.spi >= 0.85 ? 'text-amber-600' : 'text-rose-600'}`}>
               {kpis.spi.toFixed(2)}
             </div>
-            <div className="mt-1 text-xs font-semibold text-slate-600">
+            <div className="mt-1 text-xs font-semibold text-zinc-700">
               {kpis.spi >= 1.0
                 ? (lang === 'en' ? 'Optimal pace / On track' : 'Ritmo óptimo / Al día')
                 : kpis.spi >= 0.88
                 ? (lang === 'en' ? 'Moderate schedule variance' : 'Variación moderada')
                 : (lang === 'en' ? 'Recovery plan required' : 'Requiere plan de choque')}
             </div>
-            <span className="text-[11px] text-slate-500 block">
+            <span className="text-[11px] text-zinc-500 block tabular-nums">
               {kpis.globalReal >= kpis.globalProg
                 ? (lang === 'en' ? 'Positive net schedule lead' : 'Adelanto neto positivo')
                 : `${lang === 'en' ? 'Variance:' : 'Desvío:'} ${(kpis.globalReal - kpis.globalProg).toFixed(1)}%`}
@@ -778,35 +778,35 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
           </div>
 
           {/* KPI 3: Plazos y Días */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-500 mb-1">
+          <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-4">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-zinc-500 mb-1 uppercase tracking-wider">
               <span>{lang === 'en' ? 'CONTRACT DURATION' : 'PLAZO CONTRACTUAL'}</span>
-              <Clock className="h-4 w-4 text-slate-600" />
+              <Clock className="h-4 w-4 text-zinc-600" />
             </div>
-            <div className="text-2xl font-black text-slate-900">
-              {kpis.diasTranscurridos} <span className="text-sm font-semibold text-slate-500">/ {kpis.duracionTotal} {lang === 'en' ? 'days' : 'días'}</span>
+            <div className="text-2xl font-bold tracking-tight text-zinc-950 tabular-nums">
+              {kpis.diasTranscurridos} <span className="text-sm font-semibold text-zinc-400">/ {kpis.duracionTotal} {lang === 'en' ? 'days' : 'días'}</span>
             </div>
-            <div className="mt-1 text-xs font-semibold text-slate-600">
+            <div className="mt-1 text-xs font-semibold text-zinc-700 tabular-nums">
               {lang === 'en' ? 'Remaining:' : 'Quedan'} <strong>{kpis.diasRestantes} {lang === 'en' ? 'days' : 'días'}</strong> {lang === 'en' ? 'to completion' : 'de ejecución'}
             </div>
-            <span className="text-[11px] text-slate-500 block">
-              {lang === 'en' ? 'Finish:' : 'Término:'} <strong>{fechaFinLabel}</strong>
+            <span className="text-[11px] text-zinc-500 block tabular-nums">
+              {lang === 'en' ? 'Finish:' : 'Término:'} <strong className="text-zinc-800">{fechaFinLabel}</strong>
             </span>
           </div>
 
           {/* KPI 4: Ruta Crítica */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-500 mb-1">
+          <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-4">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-zinc-500 mb-1 uppercase tracking-wider">
               <span>{lang === 'en' ? 'CRITICAL PATH' : 'RUTA CRÍTICA'}</span>
               <Flame className="h-4 w-4 text-rose-600" />
             </div>
-            <div className="text-2xl font-black text-slate-900">
-              {kpis.actividadesCriticas} <span className="text-sm font-semibold text-slate-500">{lang === 'en' ? 'active' : 'activas'}</span>
+            <div className="text-2xl font-bold tracking-tight text-zinc-950 tabular-nums">
+              {kpis.actividadesCriticas} <span className="text-sm font-semibold text-zinc-400">{lang === 'en' ? 'active' : 'activas'}</span>
             </div>
-            <div className="mt-1 text-xs font-semibold text-rose-700">
+            <div className="mt-1 text-xs font-semibold text-rose-600">
               {lang === 'en' ? 'Daily priority tracking' : 'Monitoreo diario prioritario'}
             </div>
-            <span className="text-[11px] text-slate-500 block">
+            <span className="text-[11px] text-zinc-500 block">
               {demoMode
                 ? (lang === 'en' ? 'Structure, Plaster & Envelope' : 'Estructura, Pañete y Envolvente')
                 : (lang === 'en' ? 'Foundations & Roofing' : 'Cimentación y Cubierta')}
@@ -819,13 +819,13 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
       <div className="rounded-xl steel-card p-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div className="relative">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
             <input
               type="text"
               placeholder={lang === 'en' ? 'Search activity, WBS or crew...' : 'Buscar por actividad, WBS o responsable...'}
               value={filtroTexto}
               onChange={(e) => setFiltroTexto(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-800"
+              className="w-full pl-9 pr-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs text-zinc-900 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
             />
           </div>
 
@@ -833,7 +833,7 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
             <select
               value={filtroCapitulo}
               onChange={(e) => setFiltroCapitulo(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-slate-800 focus:outline-none"
+              className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs text-zinc-700 focus:border-amber-500 focus:outline-none"
             >
               <option value="todos">{lang === 'en' ? 'All WBS Chapters' : 'Todos los Capítulos'}</option>
               {capitulos.filter(c => c !== 'todos').map(c => (
@@ -846,7 +846,7 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
             <select
               value={filtroEstado}
               onChange={(e) => setFiltroEstado(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-slate-800 focus:outline-none"
+              className="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs text-zinc-700 focus:border-amber-500 focus:outline-none"
             >
               <option value="todos">{lang === 'en' ? 'All Schedule Statuses' : 'Todos los Estados'}</option>
               <option value="critica">{lang === 'en' ? 'Critical Path Only' : 'En Ruta Crítica'}</option>
@@ -862,23 +862,23 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
 
       {/* 4. TABLA INTERACTIVA DE GANTT / CRONOGRAMA */}
       <div className="rounded-2xl steel-card overflow-hidden">
-        <div className="p-4 bg-slate-900 text-white flex flex-wrap justify-between items-center gap-2">
+        <div className="p-4 bg-[#0A0A0A] text-white border-b border-amber-500/30 flex flex-wrap justify-between items-center gap-2">
           <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-emerald-400" />
+            <Calendar className="h-4 w-4 text-amber-400" />
             <span className="text-xs font-bold uppercase tracking-wider">
               {lang === 'en'
                 ? `WBS Breakdown • Actual vs Planned Progress (${actividadesFiltradas.length} activities)`
                 : `Desglose WBS • Avance Real vs Programado (${actividadesFiltradas.length} actividades)`}
             </span>
           </div>
-          <span className="text-[11px] text-slate-300">
-            {lang === 'en' ? 'Baseline:' : 'Línea base:'} {demoMode ? 'PÓRTICO 2N + BALCÓN • ISO 19650' : proyectoActivo === 'proto_residencial' ? 'VIVIENDA PROTOTIPO BIM 1.1' : 'EDIFICIO MODELO 3 NIVELES - PROTOTIPO'}
+          <span className="text-[11px] text-zinc-400">
+            {lang === 'en' ? 'Baseline:' : 'Línea base:'} <span className="text-zinc-200 font-medium">{demoMode ? 'PÓRTICO 2N + BALCÓN • ISO 19650' : proyectoActivo === 'proto_residencial' ? 'VIVIENDA PROTOTIPO BIM 1.1' : 'EDIFICIO MODELO 3 NIVELES - PROTOTIPO'}</span>
           </span>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-700">
-            <thead className="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase border-b border-slate-200">
+          <table className="w-full text-left text-xs text-zinc-700">
+            <thead className="bg-zinc-50 text-[10px] sm:text-[11px] font-semibold text-zinc-500 uppercase tracking-wider border-b border-zinc-200">
               <tr>
                 <th className="py-3 px-4">WBS</th>
                 <th className="py-3 px-4">{lang === 'en' ? 'Construction Activity' : 'Actividad Constructiva'}</th>
@@ -889,10 +889,10 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
                 <th className="py-3 px-4 text-center">{lang === 'en' ? 'Status' : 'Semáforo'}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-zinc-100">
               {actividadesFiltradas.length === 0 ? (
                 <tr>
-                  <td colSpan="7" className="py-8 text-center text-slate-400">
+                  <td colSpan="7" className="py-8 text-center text-zinc-400">
                     {lang === 'en' ? 'No activities matched the selected filters.' : 'No se encontraron actividades con los filtros seleccionados.'}
                   </td>
                 </tr>
@@ -901,10 +901,10 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
                   <tr
                     key={act.id}
                     onClick={() => setSelectedActividad(act)}
-                    className="hover:bg-slate-50/80 cursor-pointer transition"
+                    className="hover:bg-zinc-50/80 cursor-pointer transition"
                   >
                     {/* WBS */}
-                    <td className="py-3 px-4 font-bold text-slate-900">
+                    <td className="py-3 px-4 font-bold text-zinc-950 tabular-nums">
                       <div className="flex items-center gap-1.5">
                         <span>{act.wbs}</span>
                         {act.rutaCritica && (
@@ -917,51 +917,51 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
 
                     {/* Nombre y Capítulo */}
                     <td className="py-3 px-4">
-                      <div className="font-bold text-slate-900">{act.nombreDisp}</div>
-                      <div className="text-[11px] text-slate-500">{act.capituloDisp} • {act.responsableDisp}</div>
+                      <div className="font-semibold text-zinc-950">{act.nombreDisp}</div>
+                      <div className="text-[11px] text-zinc-500">{act.capituloDisp} • {act.responsableDisp}</div>
                     </td>
 
                     {/* Fechas */}
-                    <td className="py-3 px-4 whitespace-nowrap text-[11px]">
-                      <div className="font-semibold text-slate-800">{act.inicio}</div>
-                      <div className="text-slate-400">{lang === 'en' ? 'to' : 'al'} {act.fin}</div>
+                    <td className="py-3 px-4 whitespace-nowrap text-[11px] tabular-nums">
+                      <div className="font-semibold text-zinc-800">{act.inicio}</div>
+                      <div className="text-zinc-400">{lang === 'en' ? 'to' : 'al'} {act.fin}</div>
                     </td>
 
                     {/* Duración */}
-                    <td className="py-3 px-4 text-center font-bold text-slate-800">
+                    <td className="py-3 px-4 text-center font-semibold text-zinc-800 tabular-nums">
                       {act.duracionDias} d
                     </td>
 
                     {/* Ejecutado / Meta */}
-                    <td className="py-3 px-4 text-right">
-                      <div className="font-bold text-slate-900">
+                    <td className="py-3 px-4 text-right tabular-nums">
+                      <div className="font-bold text-zinc-950">
                         {formatQty(act.ejecutado, act.unidad, 2)} {unitLabel(act.unidad)}
                       </div>
-                      <div className="text-[11px] text-slate-500">
+                      <div className="text-[11px] text-zinc-500">
                         {lang === 'en' ? 'of' : 'de'} {formatQty(act.meta, act.unidad, 2)} {unitLabel(act.unidad)}
                       </div>
                     </td>
 
                     {/* Barra de Progreso 4D */}
                     <td className="py-3 px-4 w-48">
-                      <div className="flex justify-between text-[11px] font-bold mb-1">
-                        <span className="text-emerald-700">{lang === 'en' ? 'Actual:' : 'Real:'} {act.pctReal.toFixed(1)}%</span>
-                        <span className="text-slate-500">{lang === 'en' ? 'Plan:' : 'Prog:'} {act.pctProgramado.toFixed(1)}%</span>
+                      <div className="flex justify-between text-[11px] font-semibold mb-1 tabular-nums">
+                        <span className="text-zinc-950">{lang === 'en' ? 'Actual:' : 'Real:'} {act.pctReal.toFixed(1)}%</span>
+                        <span className="text-zinc-400">{lang === 'en' ? 'Plan:' : 'Prog:'} {act.pctProgramado.toFixed(1)}%</span>
                       </div>
-                      <div className="relative w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                      <div className="relative w-full bg-zinc-200 h-2 rounded-full overflow-hidden">
                         {/* Barra Programada (Gris guía) */}
                         <div
-                          className="absolute top-0 bottom-0 bg-slate-400/40 rounded-full"
+                          className="absolute top-0 bottom-0 bg-zinc-400/45 rounded-full"
                           style={{ width: `${Math.min(act.pctProgramado, 100)}%` }}
                         />
-                        {/* Barra Real (Color vivo) */}
+                        {/* Barra Real (Obsidian / Amber) */}
                         <div
                           className={`relative h-full rounded-full transition-all duration-300 ${
                             act.pctReal >= 100
-                              ? 'bg-emerald-500'
+                              ? 'bg-amber-500'
                               : act.pctReal >= act.pctProgramado
-                              ? 'bg-slate-800'
-                              : 'bg-amber-500'
+                              ? 'bg-[#0A0A0A]'
+                              : 'bg-amber-400'
                           }`}
                           style={{ width: `${Math.min(act.pctReal, 100)}%` }}
                         />
@@ -970,7 +970,7 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
 
                     {/* Semáforo Badge */}
                     <td className="py-3 px-4 text-center whitespace-nowrap">
-                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${act.colorClass}`}>
+                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${act.colorClass}`}>
                         <span className={`h-1.5 w-1.5 rounded-full ${act.dotColor}`} />
                         {act.estadoLabel}
                       </span>
@@ -985,17 +985,17 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
 
       {/* 5. MODAL DE FICHA TÉCNICA DE ACTIVIDAD (AL HACER CLIC) */}
       {selectedActividad && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
           <div className="w-full max-w-lg rounded-2xl steel-card p-6 shadow-2xl">
-            <div className="flex justify-between items-start pb-3 border-b border-slate-100 mb-4">
+            <div className="flex justify-between items-start pb-3 border-b border-zinc-100 mb-4">
               <div>
-                <span className="text-xs font-bold text-emerald-600 uppercase">WBS {selectedActividad.wbs}</span>
-                <h3 className="text-lg font-black text-slate-900">{selectedActividad.nombreDisp}</h3>
-                <p className="text-xs text-slate-500">{selectedActividad.capituloDisp}</p>
+                <span className="text-xs font-bold text-amber-600 uppercase tabular-nums">WBS {selectedActividad.wbs}</span>
+                <h3 className="text-lg font-bold tracking-tight text-zinc-950">{selectedActividad.nombreDisp}</h3>
+                <p className="text-xs text-zinc-500">{selectedActividad.capituloDisp}</p>
               </div>
               <button
                 onClick={() => setSelectedActividad(null)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
                 aria-label={lang === 'en' ? 'Close' : 'Cerrar'}
               >
                 <X className="h-4 w-4" />
@@ -1003,22 +1003,22 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div className="grid grid-cols-2 gap-3 bg-zinc-50 p-3 rounded-xl border border-zinc-200 tabular-nums">
                 <div>
-                  <span className="text-slate-500 block">{lang === 'en' ? 'Start Date:' : 'Fecha Inicio:'}</span>
-                  <strong className="text-slate-900">{selectedActividad.inicio}</strong>
+                  <span className="text-zinc-500 block">{lang === 'en' ? 'Start Date:' : 'Fecha Inicio:'}</span>
+                  <strong className="text-zinc-950">{selectedActividad.inicio}</strong>
                 </div>
                 <div>
-                  <span className="text-slate-500 block">{lang === 'en' ? 'Finish Date:' : 'Fecha Terminación:'}</span>
-                  <strong className="text-slate-900">{selectedActividad.fin}</strong>
+                  <span className="text-zinc-500 block">{lang === 'en' ? 'Finish Date:' : 'Fecha Terminación:'}</span>
+                  <strong className="text-zinc-950">{selectedActividad.fin}</strong>
                 </div>
                 <div>
-                  <span className="text-slate-500 block">{lang === 'en' ? 'Contract Duration:' : 'Duración Contractual:'}</span>
-                  <strong className="text-slate-900">{selectedActividad.duracionDias} {lang === 'en' ? 'calendar days' : 'días calendario'}</strong>
+                  <span className="text-zinc-500 block">{lang === 'en' ? 'Contract Duration:' : 'Duración Contractual:'}</span>
+                  <strong className="text-zinc-950">{selectedActividad.duracionDias} {lang === 'en' ? 'calendar days' : 'días calendario'}</strong>
                 </div>
                 <div>
-                  <span className="text-slate-500 block">{lang === 'en' ? 'Critical Path:' : 'Ruta Crítica:'}</span>
-                  <strong className={selectedActividad.rutaCritica ? 'text-rose-600 font-bold' : 'text-slate-700'}>
+                  <span className="text-zinc-500 block">{lang === 'en' ? 'Critical Path:' : 'Ruta Crítica:'}</span>
+                  <strong className={selectedActividad.rutaCritica ? 'text-rose-600 font-bold' : 'text-zinc-700'}>
                     {selectedActividad.rutaCritica
                       ? (lang === 'en' ? 'YES (Zero Float)' : 'SÍ (Holgura Cero)')
                       : (lang === 'en' ? 'NO (With Float)' : 'NO (Con Holgura)')}
@@ -1026,19 +1026,19 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
                 </div>
               </div>
 
-              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <span className="text-slate-500 block mb-1">{lang === 'en' ? 'Assigned Field Crew:' : 'Responsable en Obra:'}</span>
-                <strong className="text-slate-900 text-sm">{selectedActividad.responsableDisp}</strong>
-                <span className="text-slate-500 block mt-2 mb-1">{lang === 'en' ? 'Schedule Weight:' : 'Incidencia en el Presupuesto (Peso):'}</span>
-                <strong className="text-slate-900">{selectedActividad.pesoPct}% {lang === 'en' ? 'of project total' : 'del total de obra'}</strong>
+              <div className="bg-zinc-50 p-3 rounded-xl border border-zinc-200">
+                <span className="text-zinc-500 block mb-1">{lang === 'en' ? 'Assigned Field Crew:' : 'Responsable en Obra:'}</span>
+                <strong className="text-zinc-950 text-sm">{selectedActividad.responsableDisp}</strong>
+                <span className="text-zinc-500 block mt-2 mb-1">{lang === 'en' ? 'Schedule Weight:' : 'Incidencia en el Presupuesto (Peso):'}</span>
+                <strong className="text-zinc-950 tabular-nums">{selectedActividad.pesoPct}% {lang === 'en' ? 'of project total' : 'del total de obra'}</strong>
               </div>
 
-              <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+              <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl">
                 <div className="flex justify-between items-center mb-1">
-                  <span className="font-bold text-emerald-800">{lang === 'en' ? 'Quantity Tracking:' : 'Control de Cantidades:'}</span>
-                  <span className="font-extrabold text-emerald-900">{selectedActividad.pctReal.toFixed(1)}%</span>
+                  <span className="font-bold text-amber-900">{lang === 'en' ? 'Quantity Tracking:' : 'Control de Cantidades:'}</span>
+                  <span className="font-bold text-amber-950 tabular-nums">{selectedActividad.pctReal.toFixed(1)}%</span>
                 </div>
-                <p className="text-emerald-700 text-[11px]">
+                <p className="text-amber-800 text-[11px] tabular-nums">
                   {lang === 'en' ? (
                     <>Logged <strong>{formatQty(selectedActividad.ejecutado, selectedActividad.unidad, 2)} {unitLabel(selectedActividad.unidad)}</strong> of contracted target <strong>{formatQty(selectedActividad.meta, selectedActividad.unidad, 2)} {unitLabel(selectedActividad.unidad)}</strong>.</>
                   ) : (
@@ -1051,7 +1051,7 @@ export default function TabCronograma({ registros = [], proyectoActivo = 'proto_
             <div className="mt-5 flex justify-end">
               <button
                 onClick={() => setSelectedActividad(null)}
-                className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800"
+                className="rounded-lg bg-[#0A0A0A] hover:bg-amber-500 hover:text-zinc-950 px-4 py-2 text-xs font-semibold text-white transition"
               >
                 {lang === 'en' ? 'Close Sheet' : 'Cerrar Ficha'}
               </button>

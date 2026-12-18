@@ -68,7 +68,7 @@ export default function BitacoraSidebar({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="lg:hidden text-slate-500 hover:text-slate-900 p-1 rounded-md"
+            className="lg:hidden text-zinc-500 hover:text-zinc-950 p-1 rounded-md"
             aria-label={isEn ? 'Close menu' : 'Cerrar menú'}
           >
             <X className="w-4 h-4" />
@@ -138,7 +138,7 @@ export default function BitacoraSidebar({
       <nav aria-label={isEn ? 'Field Operations Modules' : 'Módulos de Bitácora'} className="flex-1 overflow-y-auto pr-0.5 space-y-3.5">
         {navGroups.map((grp) => (
           <div key={grp.id} className="space-y-0.5">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 px-2.5 mb-1">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 px-2.5 mb-1">
               {grp.title}
             </div>
             {grp.items.map((item) => {
@@ -159,10 +159,10 @@ export default function BitacoraSidebar({
                   </span>
                   {item.badge && (
                     <span
-                      className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md shrink-0 ${
+                      className={`text-[10px] font-semibold tabular-nums px-1.5 py-0.5 rounded-md shrink-0 ${
                         active
-                          ? 'bg-white/15 text-current'
-                          : 'bg-slate-100 text-slate-600'
+                          ? 'bg-amber-500/20 text-amber-300'
+                          : 'bg-zinc-100 text-zinc-600'
                       }`}
                     >
                       {item.badge}
@@ -185,7 +185,7 @@ export default function BitacoraSidebar({
             className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-zinc-50 hover:bg-zinc-100 border border-zinc-200/80 text-zinc-700 text-xs font-medium transition-colors"
           >
             <span className="flex items-center gap-2 min-w-0">
-              <Building2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+              <Building2 className="w-3.5 h-3.5 text-amber-500 shrink-0" />
               <span className="truncate">
                 {isEn ? 'BIM 5D Mgmt App' : 'App Gerencia BIM'}
               </span>
@@ -200,7 +200,7 @@ export default function BitacoraSidebar({
             className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-zinc-50 hover:bg-zinc-100 border border-zinc-200/80 text-zinc-700 text-xs font-medium transition-colors"
           >
             <span className="flex items-center gap-2 min-w-0">
-              <ClipboardCheck className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+              <ClipboardCheck className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
               <span className="truncate">
                 {isEn ? 'Actas Inspection App' : 'Actas de Vecindad'}
               </span>
@@ -234,7 +234,7 @@ export default function BitacoraSidebar({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex no-print">
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
             onClick={onCloseMobile}
           />
           <div className="relative w-[268px] max-w-[85vw] h-full z-10 shadow-xl">

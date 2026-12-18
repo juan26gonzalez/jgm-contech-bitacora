@@ -329,19 +329,19 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
       {/* CABECERA DEL MÓDULO */}
       <div className="rounded-2xl steel-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-3 rounded-xl bg-amber-500 text-white shadow-md shadow-amber-500/20">
+          <div className="p-3 rounded-xl bg-[#0A0A0A] text-amber-400 border border-white/10 shrink-0">
             <Truck className="h-6 w-6" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950">
                 {lang === 'en' ? 'Ready-Mix Concrete Dispatch & Ticket Log' : 'Control de Remisiones de Concreto & Mixers'}
               </h2>
-              <span className="rounded-full bg-amber-100 text-amber-800 text-[10px] font-black px-2.5 py-0.5 border border-amber-200">
+              <span className="rounded-full bg-amber-50 text-amber-800 text-[10px] font-bold px-2.5 py-0.5 border border-amber-200">
                 {lang === 'en' ? 'ASTM C94 / NTC 3318' : 'NTC 3318 / ASTM C94'}
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-zinc-500 mt-0.5">
               {lang === 'en'
                 ? 'Batch ticket verification & discharge inspection • Setting window, slump & mix temperature QA'
                 : 'Registro en báscula y recepción en boca de descarga • Control de fraguado, temperatura y slump'}
@@ -352,13 +352,13 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => setMostrarModalNuevo(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white px-3.5 py-2 text-xs font-bold transition shadow-sm"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A0A0A] hover:bg-amber-500 hover:text-zinc-950 text-white px-3.5 py-2 text-xs font-semibold transition"
           >
             <Plus className="h-4 w-4" /> {lang === 'en' ? 'Log Mixer Ticket' : 'Registrar Remisión de Mixer'}
           </button>
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-3 py-2 text-xs font-bold transition"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 px-3 py-2 text-xs font-semibold transition"
           >
             <Printer className="h-4 w-4" /> {lang === 'en' ? 'Print Batch Log' : 'Imprimir Acta de Mixers'}
           </button>
@@ -368,27 +368,27 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
       {/* 4 KPIS DE CONCRETO */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="rounded-xl steel-card p-4">
-          <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
             {lang === 'en' ? 'Total Volume Delivered' : 'Volumen Total Recibido'}
           </span>
-          <div className="text-2xl sm:text-3xl font-black text-amber-600 mt-1 flex items-baseline gap-1.5">
+          <div className="text-2xl sm:text-3xl font-bold tracking-tight text-amber-600 mt-1 flex items-baseline gap-1.5 tabular-nums">
             {formatQty(kpis.volTotalM3, 'm³', 1)}
-            <span className="text-xs font-semibold text-slate-400">{unitLabel('m³')}</span>
+            <span className="text-xs font-semibold text-zinc-400">{unitLabel('m³')}</span>
           </div>
-          <span className="text-[10px] text-slate-500 mt-1 block">
+          <span className="text-[11px] text-zinc-500 mt-1 block">
             {lang === 'en' ? 'Ready-mix poured on site' : 'Premezclado puesto en obra'}
           </span>
         </div>
 
         <div className="rounded-xl steel-card p-4">
-          <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
             {lang === 'en' ? 'Dispatched Mixer Loads' : 'Viajes de Mixer Despachados'}
           </span>
-          <div className="text-2xl sm:text-3xl font-black text-slate-900 mt-1 flex items-baseline gap-1.5">
+          <div className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mt-1 flex items-baseline gap-1.5 tabular-nums">
             {kpis.totalViajes}
-            <span className="text-xs font-semibold text-slate-400">{lang === 'en' ? 'trucks' : 'camiones'}</span>
+            <span className="text-xs font-semibold text-zinc-400">{lang === 'en' ? 'trucks' : 'camiones'}</span>
           </div>
-          <span className="text-[10px] text-emerald-700 font-bold mt-1 block">
+          <span className="text-[11px] text-zinc-600 font-medium mt-1 block tabular-nums">
             {lang === 'en'
               ? `Avg. drum capacity: ${formatQty(7.0, 'm³', 1)} yd³`
               : 'Capacidad media: 7.0 m³'}
@@ -396,27 +396,27 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
         </div>
 
         <div className="rounded-xl steel-card p-4">
-          <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
             {lang === 'en' ? 'Avg. Cycle Window' : 'Tiempo Promedio de Viaje'}
           </span>
-          <div className="text-2xl sm:text-3xl font-black text-slate-900 mt-1 flex items-baseline gap-1.5">
+          <div className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mt-1 flex items-baseline gap-1.5 tabular-nums">
             {kpis.tiempoProm}
-            <span className="text-xs font-semibold text-slate-400">min</span>
+            <span className="text-xs font-semibold text-zinc-400">min</span>
           </div>
-          <span className="text-[10px] text-emerald-700 font-bold mt-1 block">
+          <span className="text-[11px] text-zinc-600 font-medium mt-1 block">
             {lang === 'en' ? 'ASTM C94 limit: 90 minutes' : 'Límite crítico: 90 minutos'}
           </span>
         </div>
 
         <div className="rounded-xl steel-card p-4">
-          <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
             {lang === 'en' ? 'Technical Acceptance Rate' : 'Tasa de Aceptación Técnica'}
           </span>
-          <div className="text-2xl sm:text-3xl font-black text-emerald-700 mt-1 flex items-baseline gap-1.5">
+          <div className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mt-1 flex items-baseline gap-1.5 tabular-nums">
             {kpis.tasaPuntualidad}%
-            <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+            <CheckCircle2 className="h-5 w-5 text-amber-500" />
           </div>
-          <span className="text-[10px] text-slate-500 mt-1 block">
+          <span className="text-[11px] text-zinc-500 mt-1 block">
             {lang === 'en' ? 'Zero rejected loads / pre-set' : 'Sin rechazos ni pre-fraguado'}
           </span>
         </div>
@@ -426,11 +426,11 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
       <div className="rounded-2xl steel-card p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-              <FileCheck className="h-4 w-4 text-amber-600" />
+            <h3 className="text-sm sm:text-base font-bold tracking-tight text-zinc-950 flex items-center gap-2">
+              <FileCheck className="h-4 w-4 text-amber-500" />
               {lang === 'en' ? `Daily Mixer Receiving Ledger (${remisionesFiltradas.length})` : `Libro Diario de Recepción de Mixers (${remisionesFiltradas.length})`}
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-zinc-500">
               {lang === 'en' ? 'Batch plant ticket verification, discharge time, mix temp & slump' : 'Inspección de tiquetes de báscula, hora, temperatura y asentamiento'}
             </p>
           </div>
@@ -439,7 +439,7 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
             <select
               value={filtroProveedor}
               onChange={(e) => setFiltroProveedor(e.target.value)}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs text-slate-700 focus:outline-none"
+              className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs text-zinc-700 focus:border-amber-500 focus:outline-none"
             >
               <option value="todos">{lang === 'en' ? 'All Batch Plants' : 'Todas las Concreteras'}</option>
               {supplierOptions.map((sup) => (
@@ -450,9 +450,9 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
         </div>
 
         {/* TABLA RESPONSIVA */}
-        <div className="border border-slate-200 rounded-xl overflow-x-auto shadow-sm">
-          <table className="w-full text-left text-xs text-slate-800 min-w-[680px]">
-            <thead className="bg-slate-100 text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase border-b border-slate-200">
+        <div className="border border-zinc-200 rounded-xl overflow-x-auto">
+          <table className="w-full text-left text-xs text-zinc-800 min-w-[680px]">
+            <thead className="bg-zinc-50 text-[10px] sm:text-[11px] font-semibold text-zinc-500 uppercase tracking-wider border-b border-zinc-200">
               <tr>
                 <th className="py-2.5 px-3">{lang === 'en' ? 'Ticket / Batch Plant' : 'Remisión / Proveedor'}</th>
                 <th className="py-2.5 px-3">{lang === 'en' ? 'Truck / Driver' : 'Mixer / Conductor'}</th>
@@ -464,50 +464,50 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
                 <th className="py-2.5 px-2 text-center no-print">{lang === 'en' ? 'Action' : 'Acción'}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-zinc-100">
               {remisionesFiltradas.map((r) => {
                 const dispElem = lang === 'en' ? (r.elemento_en || localizeTerm(r.elemento, 'en')) : r.elemento;
                 const dispObs = lang === 'en' ? (r.observaciones_en || localizeTerm(r.observaciones, 'en')) : r.observaciones;
                 return (
-                  <tr key={r.id} className="hover:bg-slate-50 transition">
+                  <tr key={r.id} className="hover:bg-zinc-50/80 transition">
                     <td className="py-3 px-3">
-                      <strong className="text-slate-900 block font-mono">{r.id}</strong>
-                      <span className="text-[10px] text-slate-500">{r.proveedor} • {r.fecha}</span>
+                      <strong className="text-zinc-950 block font-semibold tabular-nums">{r.id}</strong>
+                      <span className="text-[10px] text-zinc-500 tabular-nums">{r.proveedor} • {r.fecha}</span>
                     </td>
                     <td className="py-3 px-3">
-                      <span className="font-bold text-slate-800 block">{lang === 'en' ? 'Unit:' : 'Placa:'} {r.placa}</span>
-                      <span className="text-[10px] text-slate-400">{r.conductor}</span>
+                      <span className="font-semibold text-zinc-800 block tabular-nums">{lang === 'en' ? 'Unit:' : 'Placa:'} {r.placa}</span>
+                      <span className="text-[10px] text-zinc-400">{r.conductor}</span>
                     </td>
                     <td className="py-3 px-3">
-                      <span className="font-semibold text-slate-800 block leading-snug">{dispElem}</span>
-                      <span className="text-[10px] text-slate-400">{dispObs}</span>
+                      <span className="font-semibold text-zinc-900 block leading-snug">{dispElem}</span>
+                      <span className="text-[10px] text-zinc-400">{dispObs}</span>
                     </td>
-                    <td className="py-3 px-2 text-center">
-                      <div className="text-[11px] font-mono text-slate-700">
+                    <td className="py-3 px-2 text-center tabular-nums">
+                      <div className="text-[11px] font-medium text-zinc-700">
                         {r.horaSalida} → {r.horaLlegada}
                       </div>
-                      <span className={`text-[10px] font-bold ${r.tiempoMin > 90 ? 'text-rose-600' : 'text-emerald-700'}`}>
+                      <span className={`text-[10px] font-semibold ${r.tiempoMin > 90 ? 'text-rose-600' : 'text-zinc-500'}`}>
                         {r.tiempoMin} {lang === 'en' ? 'min total' : 'min transcurridos'}
                       </span>
                     </td>
-                    <td className="py-3 px-3 text-right font-black text-amber-700 font-mono text-sm">
+                    <td className="py-3 px-3 text-right font-bold text-amber-600 tabular-nums text-sm">
                       {formatQty(r.volumenM3, 'm³', 1)} {unitLabel('m³')}
                     </td>
-                    <td className="py-3 px-2 text-center font-bold">
-                      <span className="inline-block rounded bg-amber-50 border border-amber-200 px-2 py-0.5 text-amber-900 font-mono text-[11px]">
+                    <td className="py-3 px-2 text-center font-semibold tabular-nums">
+                      <span className="inline-block rounded-md bg-amber-50 border border-amber-200 px-2 py-0.5 text-amber-900 text-[11px]">
                         {formatSlumpDisplay(r)}
                       </span>
-                      <span className="block text-[10px] text-slate-400 font-normal mt-0.5">
+                      <span className="block text-[10px] text-zinc-400 font-normal mt-0.5">
                         {formatTemp(r.temperaturaC, 1)}
                       </span>
                     </td>
                     <td className="py-3 px-2 text-center">
                       {r.conforme ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
-                          <CheckCircle2 className="h-3.5 w-3.5" /> {lang === 'en' ? 'Compliant' : 'Conforme'}
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-zinc-100 border border-zinc-200 text-[11px] font-semibold text-zinc-800">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-amber-500" /> {lang === 'en' ? 'Compliant' : 'Conforme'}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 border border-rose-200 text-[11px] font-semibold text-rose-700">
                           <AlertTriangle className="h-3.5 w-3.5" /> &gt;90 min
                         </span>
                       )}
@@ -515,7 +515,7 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
                     <td className="py-3 px-2 text-center no-print">
                       <button
                         onClick={() => handleEliminarRemision(r.id)}
-                        className="p-1 rounded text-slate-400 hover:text-rose-600 transition"
+                        className="p-1 rounded text-zinc-400 hover:text-rose-600 transition"
                         title={lang === 'en' ? 'Delete ticket' : 'Eliminar remisión'}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -531,16 +531,16 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
 
       {/* MODAL NUEVA REMISIÓN */}
       {mostrarModalNuevo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm">
           <div className="w-full max-w-lg rounded-2xl steel-card p-5 sm:p-6 shadow-2xl">
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Truck className="h-5 w-5 text-amber-600" />
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-100">
+              <h3 className="text-base font-bold text-zinc-950 flex items-center gap-2">
+                <Truck className="h-5 w-5 text-amber-500" />
                 {lang === 'en' ? 'Log Ready-Mix Truck Ticket' : 'Registrar Recepción de Concreto Mixer'}
               </h3>
               <button
                 onClick={() => setMostrarModalNuevo(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded"
+                className="text-zinc-400 hover:text-zinc-700 p-1 rounded"
                 aria-label={lang === 'en' ? 'Close' : 'Cerrar'}
               >
                 <X className="h-4 w-4" />
@@ -550,7 +550,7 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
             <form onSubmit={handleCrearRemision} className="space-y-3.5">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                     {lang === 'en' ? 'Ticket Number' : 'Nº de Remisión'}
                   </label>
                   <input
@@ -559,17 +559,17 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
                     onChange={(e) => setNumeroRemision(e.target.value)}
                     placeholder={demoMode ? 'e.g. RMX-NB-4210' : 'Ej. REM-89510'}
                     required
-                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-mono font-bold"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-semibold tabular-nums focus:border-amber-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                     {lang === 'en' ? 'Supplier / Batch Plant' : 'Proveedor / Planta'}
                   </label>
                   <select
                     value={proveedor}
                     onChange={(e) => setProveedor(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs focus:border-amber-500 focus:outline-none"
                   >
                     {supplierOptions.map((sup) => (
                       <option key={sup} value={sup}>{sup}</option>
@@ -580,7 +580,7 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                     {lang === 'en' ? 'Mixer Truck ID' : 'Placa Camión Mixer'}
                   </label>
                   <input
@@ -589,11 +589,11 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
                     onChange={(e) => setPlaca(e.target.value)}
                     placeholder={demoMode ? 'e.g. RMX-908' : 'Ej. RMX-101'}
                     required
-                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs uppercase"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs uppercase focus:border-amber-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                     {lang === 'en' ? 'Driver / Operator' : 'Conductor / Operador'}
                   </label>
                   <input
@@ -601,44 +601,44 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
                     value={conductor}
                     onChange={(e) => setConductor(e.target.value)}
                     placeholder={demoMode ? (lang === 'en' ? 'e.g. Plant Operator 04' : 'Ej. Operador Planta 04') : 'Ej. Operador Asignado'}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs focus:border-amber-500 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">{lang === 'en' ? 'Date' : 'Fecha'}</label>
+                  <label className="block text-[11px] font-semibold text-zinc-700 mb-1">{lang === 'en' ? 'Date' : 'Fecha'}</label>
                   <input
                     type="date"
                     value={fecha}
                     onChange={(e) => setFecha(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-zinc-200 px-2 py-1.5 text-xs tabular-nums focus:border-amber-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">{lang === 'en' ? 'Batch Dispatch' : 'Hora Salida Planta'}</label>
+                  <label className="block text-[11px] font-semibold text-zinc-700 mb-1">{lang === 'en' ? 'Batch Dispatch' : 'Hora Salida Planta'}</label>
                   <input
                     type="time"
                     value={horaSalida}
                     onChange={(e) => setHoraSalida(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-zinc-200 px-2 py-1.5 text-xs tabular-nums focus:border-amber-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">{lang === 'en' ? 'Discharge Complete' : 'Hora Llegada Obra'}</label>
+                  <label className="block text-[11px] font-semibold text-zinc-700 mb-1">{lang === 'en' ? 'Discharge Complete' : 'Hora Llegada Obra'}</label>
                   <input
                     type="time"
                     value={horaLlegada}
                     onChange={(e) => setHoraLlegada(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-zinc-200 px-2 py-1.5 text-xs tabular-nums focus:border-amber-500 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                     {lang === 'en' ? 'Volume (yd³)' : 'Volumen Remitido (m³)'}
                   </label>
                   <input
@@ -649,11 +649,11 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
                     onChange={(e) => setVolumenInput(e.target.value)}
                     placeholder={lang === 'en' ? 'e.g. 10.0' : 'Ej. 7.5'}
                     required
-                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-black text-amber-700"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-bold text-amber-600 tabular-nums focus:border-amber-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                     {lang === 'en' ? 'Slump (in)' : 'Slump (mm)'}
                   </label>
                   <input
@@ -661,11 +661,11 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
                     value={slumpInput}
                     onChange={(e) => setSlumpInput(e.target.value)}
                     placeholder={lang === 'en' ? 'e.g. 5.5' : 'Ej. 140'}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs tabular-nums focus:border-amber-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                     {lang === 'en' ? 'Mix Temp (°F)' : 'Temperatura (°C)'}
                   </label>
                   <input
@@ -674,19 +674,19 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
                     value={temperaturaInput}
                     onChange={(e) => setTemperaturaInput(e.target.value)}
                     placeholder={lang === 'en' ? '83.3' : '28.5'}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs tabular-nums focus:border-amber-500 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                   {lang === 'en' ? 'Destination Structural Element' : 'Elemento Destino de Vaciado'}
                 </label>
                 <select
                   value={elemento}
                   onChange={(e) => setElemento(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-800"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-semibold text-zinc-800 focus:border-amber-500 focus:outline-none"
                 >
                   {demoMode ? (
                     <>
@@ -723,7 +723,7 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                   {lang === 'en' ? 'Discharge Field Notes' : 'Observaciones de Descarga'}
                 </label>
                 <textarea
@@ -731,21 +731,21 @@ export default function ModuloMixersRemisiones({ registros = [], proyectoActivo 
                   onChange={(e) => setObservaciones(e.target.value)}
                   rows={2}
                   placeholder={lang === 'en' ? 'e.g. Continuous boom pump pour, zero site water added...' : 'Ej. Bombeo continuo sin agua adicional añadida en obra...'}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs focus:border-amber-500 focus:outline-none"
                 />
               </div>
 
-              <div className="pt-2 flex justify-end gap-2 border-t border-slate-100">
+              <div className="pt-2 flex justify-end gap-2 border-t border-zinc-100">
                 <button
                   type="button"
                   onClick={() => setMostrarModalNuevo(false)}
-                  className="px-3 py-1.5 text-xs rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50"
+                  className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-zinc-200 text-zinc-700 hover:bg-zinc-50"
                 >
                   {lang === 'en' ? 'Cancel' : 'Cancelar'}
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 text-xs font-bold rounded-lg bg-amber-600 hover:bg-amber-500 text-white shadow-sm"
+                  className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-[#0A0A0A] hover:bg-amber-500 hover:text-zinc-950 text-white transition"
                 >
                   {lang === 'en' ? 'Save Mixer Ticket' : 'Guardar Remisión'}
                 </button>

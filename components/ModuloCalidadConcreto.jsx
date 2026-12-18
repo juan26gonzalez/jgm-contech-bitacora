@@ -292,19 +292,19 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
       {/* CABECERA DEL MÓDULO */}
       <div className="rounded-2xl steel-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-3 rounded-xl steel-panel-dark text-white shadow-md">
+          <div className="p-3 rounded-xl bg-[#0A0A0A] text-amber-400 border border-white/10 shrink-0">
             <FlaskConical className="h-6 w-6" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950">
                 {lang === 'en' ? 'Concrete Quality Assurance (ACI 318 / ASTM C39)' : 'Control de Calidad de Concreto (NSR-10 / NTC)'}
               </h2>
-              <span className="rounded-full bg-slate-200 text-slate-900 text-[10px] font-black px-2.5 py-0.5 border border-slate-400/70">
+              <span className="rounded-full bg-amber-50 text-amber-800 text-[10px] font-bold px-2.5 py-0.5 border border-amber-200 tabular-nums">
                 {designDisplay}
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-zinc-500 mt-0.5">
               {demoMode
                 ? (lang === 'en'
                     ? '7, 14 & 28-day cylinder break traceability • ASTM C39 / ISO 17025 (Demo Sandbox)'
@@ -319,13 +319,13 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => setMostrarModalNuevo(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl steel-btn-primary text-white px-3.5 py-2 text-xs font-bold"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0A0A0A] hover:bg-amber-500 hover:text-zinc-950 text-white px-3.5 py-2 text-xs font-semibold transition"
           >
             <Plus className="h-4 w-4" /> {lang === 'en' ? 'Log Cylinder Break' : 'Registrar Cilindro / Ensayo'}
           </button>
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-3 py-2 text-xs font-bold transition"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 px-3 py-2 text-xs font-semibold transition"
           >
             <Printer className="h-4 w-4" /> {lang === 'en' ? 'Print QA Report' : 'Certificado PDF'}
           </button>
@@ -335,53 +335,53 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
       {/* 4 TARJETAS DE INDICADORES CLAVE (KPIS) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="rounded-xl steel-card p-4">
-          <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
             {lang === 'en' ? 'Total Tested Cylinders' : 'Total Probetas Ensayadas'}
           </span>
-          <div className="text-2xl sm:text-3xl font-black text-slate-900 mt-1 flex items-baseline gap-1.5">
+          <div className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mt-1 flex items-baseline gap-1.5 tabular-nums">
             {estadisticas.total}
-            <span className="text-xs font-semibold text-slate-400">{lang === 'en' ? 'cylinders' : 'cilindros'}</span>
+            <span className="text-xs font-semibold text-zinc-400">{lang === 'en' ? 'cylinders' : 'cilindros'}</span>
           </div>
-          <span className="text-[10px] text-slate-500 mt-1 block">
+          <span className="text-[11px] text-zinc-500 mt-1 block tabular-nums">
             {estadisticas.roturas28d} {lang === 'en' ? 'breaks at 28 days' : 'cilindros a 28 días'}
           </span>
         </div>
 
         <div className="rounded-xl steel-card p-4">
-          <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
             {lang === 'en' ? 'Mean Achieved Strength' : 'Resistencia Media Obtenida'}
           </span>
-          <div className="text-2xl sm:text-3xl font-black text-slate-900 mt-1 flex items-baseline gap-1.5">
+          <div className="text-2xl sm:text-3xl font-bold tracking-tight text-amber-600 mt-1 flex items-baseline gap-1.5 tabular-nums">
             {avgDisplayVal}
-            <span className="text-xs font-semibold text-slate-400">{lang === 'en' ? 'PSI' : 'MPa'}</span>
+            <span className="text-xs font-semibold text-zinc-400">{lang === 'en' ? 'PSI' : 'MPa'}</span>
           </div>
-          <span className="text-[10px] text-emerald-700 font-bold mt-1 block">
+          <span className="text-[11px] text-zinc-600 font-medium mt-1 block tabular-nums">
             vs. {demoMode ? (lang === 'en' ? '3,000–3,500 PSI Spec' : '21–24 MPa Requerido') : (lang === 'en' ? '3,553 PSI Req.' : '24.5 MPa Requerido')}
           </span>
         </div>
 
         <div className="rounded-xl steel-card p-4">
-          <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
             {lang === 'en' ? 'Compliance Rate' : 'Índice de Conformidad'}
           </span>
-          <div className="text-2xl sm:text-3xl font-black text-emerald-700 mt-1 flex items-baseline gap-1.5">
+          <div className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mt-1 flex items-baseline gap-1.5 tabular-nums">
             {estadisticas.tasaConformidad}%
-            <ShieldCheck className="h-5 w-5 text-emerald-600" />
+            <ShieldCheck className="h-5 w-5 text-amber-500" />
           </div>
-          <span className="text-[10px] text-slate-500 mt-1 block">
+          <span className="text-[11px] text-zinc-500 mt-1 block tabular-nums">
             {estadisticas.conformes} {lang === 'en' ? 'of' : 'de'} {estadisticas.total} {lang === 'en' ? 'pass ASTM/NSR spec' : 'cumplen norma'}
           </span>
         </div>
 
         <div className="rounded-xl steel-card p-4">
-          <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
             {lang === 'en' ? 'Avg. Field Slump' : 'Slump Promedio en Obra'}
           </span>
-          <div className="text-2xl sm:text-3xl font-black text-slate-900 mt-1 flex items-baseline gap-1.5">
+          <div className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mt-1 flex items-baseline gap-1.5 tabular-nums">
             {demoMode ? (lang === 'en' ? '5.0"' : '127 mm') : (lang === 'en' ? '5.5"' : '140 mm')}
-            <span className="text-xs font-semibold text-slate-400">{lang === 'en' ? 'slump' : 'asentamiento'}</span>
+            <span className="text-xs font-semibold text-zinc-400">{lang === 'en' ? 'slump' : 'asentamiento'}</span>
           </div>
-          <span className="text-[10px] text-emerald-700 font-bold mt-1 block">
+          <span className="text-[11px] text-zinc-600 font-medium mt-1 block">
             {lang === 'en' ? 'Ideal pumpability ASTM C143' : 'Ideal para bombeo estructural'}
           </span>
         </div>
@@ -390,73 +390,73 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
       {/* CURVA DE MADURACIÓN DEL CONCRETO (NSR-10 / ACI 318) */}
       <div className="rounded-2xl steel-card p-5 sm:p-6">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-slate-800" />
+          <h3 className="text-sm font-bold tracking-tight text-zinc-950 flex items-center gap-2">
+            <TrendingUp className="h-4 w-4 text-amber-500" />
             {lang === 'en'
               ? "Strength Maturation Curve vs. Design Spec f'c (ACI 318 / NSR-10)"
               : "Curva de Maduración vs. Resistencia Contractual f'c (NSR-10)"}
           </h3>
-          <span className="text-xs text-slate-500 font-mono hidden sm:inline">
+          <span className="text-xs text-zinc-500 font-semibold hidden sm:inline">
             {lang === 'en' ? 'ASTM C39 / NTC 550' : 'NTC 550 / ASTM C39'}
           </span>
         </div>
-        <p className="text-xs text-slate-500 mb-4">
+        <p className="text-xs text-zinc-500 mb-4">
           {lang === 'en'
             ? 'Average compressive strength progression of structural concrete across standard break ages:'
             : 'Comportamiento promedio del concreto colocado en la estructura en los diferentes tiempos de rotura:'}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
-            <div className="flex justify-between items-center text-xs mb-1">
-              <span className="font-bold text-slate-700">{lang === 'en' ? '7 DAYS (Early)' : '7 DÍAS (Temprana)'}</span>
-              <span className="font-mono font-bold text-slate-900">
+          <div className="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50">
+            <div className="flex justify-between items-center text-xs mb-1.5">
+              <span className="font-bold text-zinc-700">{lang === 'en' ? '7 DAYS (Early)' : '7 DÍAS (Temprana)'}</span>
+              <span className="font-bold text-zinc-950 tabular-nums">
                 {demoMode ? '99.3%' : '72.6%'} ({formatStrength(demoMode ? 20.85 : 17.8, demoMode ? 0 : 1)} {lang === 'en' ? 'PSI' : 'MPa'})
               </span>
             </div>
-            <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
-              <div className="bg-slate-800 h-full rounded-full" style={{ width: demoMode ? '99%' : '72.6%' }}></div>
+            <div className="w-full bg-zinc-200 h-2 rounded-full overflow-hidden">
+              <div className="bg-[#0A0A0A] h-full rounded-full" style={{ width: demoMode ? '99%' : '72.6%' }}></div>
             </div>
-            <div className="flex justify-between items-center text-[10px] text-slate-400 mt-1.5">
+            <div className="flex justify-between items-center text-[10px] text-zinc-500 mt-1.5">
               <span>{lang === 'en' ? 'Expected Range: 65–75%' : 'Rango Esperado: 65 - 75%'}</span>
-              <span className="text-emerald-700 font-bold inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3 w-3" /> {lang === 'en' ? 'Compliant' : 'Cumple'}
+              <span className="text-zinc-800 font-semibold inline-flex items-center gap-1">
+                <CheckCircle2 className="h-3 w-3 text-amber-500" /> {lang === 'en' ? 'Compliant' : 'Cumple'}
               </span>
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
-            <div className="flex justify-between items-center text-xs mb-1">
-              <span className="font-bold text-slate-700">{lang === 'en' ? '14 DAYS (Mid-Cure)' : '14 DÍAS (Intermedia)'}</span>
-              <span className="font-mono font-bold text-slate-900">
+          <div className="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50">
+            <div className="flex justify-between items-center text-xs mb-1.5">
+              <span className="font-bold text-zinc-700">{lang === 'en' ? '14 DAYS (Mid-Cure)' : '14 DÍAS (Intermedia)'}</span>
+              <span className="font-bold text-zinc-950 tabular-nums">
                 86.5% ({formatStrength(21.2, 1)} {lang === 'en' ? 'PSI' : 'MPa'})
               </span>
             </div>
-            <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
-              <div className="bg-slate-800 h-full rounded-full" style={{ width: '86.5%' }}></div>
+            <div className="w-full bg-zinc-200 h-2 rounded-full overflow-hidden">
+              <div className="bg-[#0A0A0A] h-full rounded-full" style={{ width: '86.5%' }}></div>
             </div>
-            <div className="flex justify-between items-center text-[10px] text-slate-400 mt-1.5">
+            <div className="flex justify-between items-center text-[10px] text-zinc-500 mt-1.5">
               <span>{lang === 'en' ? 'Expected Range: 80–90%' : 'Rango Esperado: 80 - 90%'}</span>
-              <span className="text-emerald-700 font-bold inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3 w-3" /> {lang === 'en' ? 'Compliant' : 'Cumple'}
+              <span className="text-zinc-800 font-semibold inline-flex items-center gap-1">
+                <CheckCircle2 className="h-3 w-3 text-amber-500" /> {lang === 'en' ? 'Compliant' : 'Cumple'}
               </span>
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50">
-            <div className="flex justify-between items-center text-xs mb-1">
-              <span className="font-bold text-emerald-900">{lang === 'en' ? '28 DAYS (Design)' : '28 DÍAS (Contractual)'}</span>
-              <span className="font-mono font-bold text-emerald-700">
+          <div className="p-3.5 rounded-xl border border-amber-200 bg-amber-50/50">
+            <div className="flex justify-between items-center text-xs mb-1.5">
+              <span className="font-bold text-amber-950">{lang === 'en' ? '28 DAYS (Design)' : '28 DÍAS (Contractual)'}</span>
+              <span className="font-bold text-amber-700 tabular-nums">
                 {demoMode ? '108.0%' : '106.9%'} ({formatStrength(demoMode ? 25.93 : 26.2, 1)} {lang === 'en' ? 'PSI' : 'MPa'})
               </span>
             </div>
-            <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
-              <div className="bg-emerald-600 h-full rounded-full" style={{ width: '100%' }}></div>
+            <div className="w-full bg-zinc-200 h-2 rounded-full overflow-hidden">
+              <div className="bg-amber-500 h-full rounded-full" style={{ width: '100%' }}></div>
             </div>
-            <div className="flex justify-between items-center text-[10px] text-slate-500 mt-1.5">
+            <div className="flex justify-between items-center text-[10px] text-zinc-600 mt-1.5">
               <span>{lang === 'en' ? 'Required: ≥ 100%' : 'Exigido: ≥ 100%'} ({formatStrength(demoMode ? 24.0 : 24.5, 1)} {lang === 'en' ? 'PSI' : 'MPa'})</span>
-              <span className="text-emerald-700 font-black inline-flex items-center gap-1">
-                <Award className="h-3 w-3" /> {lang === 'en' ? 'Approved' : 'Aprobado'}
+              <span className="text-amber-800 font-bold inline-flex items-center gap-1">
+                <Award className="h-3 w-3 text-amber-600" /> {lang === 'en' ? 'Approved' : 'Aprobado'}
               </span>
             </div>
           </div>
@@ -467,11 +467,11 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
       <div className="rounded-2xl steel-card p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-              <FlaskConical className="h-4 w-4 text-slate-700" />
+            <h3 className="text-sm sm:text-base font-bold tracking-tight text-zinc-950 flex items-center gap-2">
+              <FlaskConical className="h-4 w-4 text-amber-500" />
               {lang === 'en' ? `Cylinder Compression Log (${ensayosFiltrados.length})` : `Registro de Probetas y Rotura de Cilindros (${ensayosFiltrados.length})`}
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-zinc-500">
               {lang === 'en' ? 'Hydraulic press test history & QA lab results' : 'Historial de muestras ensayadas con prensa hidráulica'}
             </p>
           </div>
@@ -480,7 +480,7 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
             <select
               value={filtroElemento}
               onChange={(e) => setFiltroElemento(e.target.value)}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs text-slate-700 focus:outline-none"
+              className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs text-zinc-700 focus:border-amber-500 focus:outline-none"
             >
               <option value="todos">{lang === 'en' ? 'All Structural Elements' : 'Todos los Elementos'}</option>
               <option value="Zapatas">{lang === 'en' ? 'Spread Footings / Foundations' : 'Zapatas / Cimentación'}</option>
@@ -493,9 +493,9 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
         </div>
 
         {/* TABLA RESPONSIVA CON SCROLL SUAVE */}
-        <div className="border border-slate-200 rounded-xl overflow-x-auto shadow-sm">
-          <table className="w-full text-left text-xs text-slate-800 min-w-[620px]">
-            <thead className="bg-slate-100 text-[10px] sm:text-[11px] font-bold text-slate-600 uppercase border-b border-slate-200">
+        <div className="border border-zinc-200 rounded-xl overflow-x-auto">
+          <table className="w-full text-left text-xs text-zinc-800 min-w-[620px]">
+            <thead className="bg-zinc-50 text-[10px] sm:text-[11px] font-semibold text-zinc-500 uppercase tracking-wider border-b border-zinc-200">
               <tr>
                 <th className="py-2.5 px-3">{lang === 'en' ? 'Cylinder / Pour Date' : 'Cilindro / Fecha'}</th>
                 <th className="py-2.5 px-3">{lang === 'en' ? 'Structural Element' : 'Elemento Estructural'}</th>
@@ -506,48 +506,48 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
                 <th className="py-2.5 px-2 text-center no-print">{lang === 'en' ? 'Action' : 'Acción'}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-zinc-100">
               {ensayosFiltrados.map((item) => {
                 const dispElem = lang === 'en' ? (item.elemento_en || localizeTerm(item.elemento, 'en')) : item.elemento;
                 return (
-                  <tr key={item.id} className="hover:bg-slate-50 transition">
+                  <tr key={item.id} className="hover:bg-zinc-50/80 transition">
                     <td className="py-3 px-3">
-                      <strong className="text-slate-900 block font-mono">{item.id}</strong>
-                      <span className="text-[10px] text-slate-400">{lang === 'en' ? 'Poured:' : 'Vaciado:'} {item.fechaVaciado}</span>
+                      <strong className="text-zinc-950 block font-semibold tabular-nums">{item.id}</strong>
+                      <span className="text-[10px] text-zinc-400 tabular-nums">{lang === 'en' ? 'Poured:' : 'Vaciado:'} {item.fechaVaciado}</span>
                     </td>
                     <td className="py-3 px-3">
-                      <span className="font-semibold text-slate-800 block">{dispElem}</span>
-                      <span className="text-[10px] text-slate-400">{item.laboratorio} • Slump: {item.asentamiento}</span>
+                      <span className="font-semibold text-zinc-900 block">{dispElem}</span>
+                      <span className="text-[10px] text-zinc-400">{item.laboratorio} • Slump: {item.asentamiento}</span>
                     </td>
-                    <td className="py-3 px-2 text-center font-bold">
-                      <span className="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-slate-700 font-mono">
+                    <td className="py-3 px-2 text-center font-semibold tabular-nums">
+                      <span className="inline-block rounded-md bg-zinc-100 border border-zinc-200 px-2 py-0.5 text-zinc-700">
                         {item.edadDias} {lang === 'en' ? 'days' : 'días'}
                       </span>
                     </td>
-                    <td className="py-3 px-3 text-right font-black text-slate-900 font-mono">
+                    <td className="py-3 px-3 text-right font-bold text-zinc-950 tabular-nums">
                       {formatStrength(item.resistenciaMPa, 1)} {lang === 'en' ? 'PSI' : 'MPa'}
-                      <span className="block text-[10px] text-slate-400 font-normal">
+                      <span className="block text-[10px] text-zinc-400 font-normal">
                         {formatForce(item.cargaKN, 1)} {lang === 'en' ? 'kip' : 'kN'}
                       </span>
                     </td>
-                    <td className="py-3 px-3 text-center font-black">
-                      <span className={`px-2 py-0.5 rounded-full text-[11px] ${
+                    <td className="py-3 px-3 text-center font-bold tabular-nums">
+                      <span className={`px-2 py-0.5 rounded-md text-[11px] border ${
                         item.porcentajeAlcanzado >= 100
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-amber-50 text-amber-900 border-amber-200'
                           : item.porcentajeAlcanzado >= 65
-                            ? 'bg-slate-200 text-slate-900 border border-slate-300'
-                            : 'bg-rose-100 text-rose-800'
+                            ? 'bg-zinc-100 text-zinc-900 border-zinc-200'
+                            : 'bg-rose-50 text-rose-700 border-rose-200'
                       }`}>
                         {item.porcentajeAlcanzado}%
                       </span>
                     </td>
                     <td className="py-3 px-3 text-center">
                       {item.cumple ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
-                          <CheckCircle2 className="h-3.5 w-3.5" /> {lang === 'en' ? 'Pass' : 'Cumple'}
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-zinc-100 border border-zinc-200 text-[11px] font-semibold text-zinc-800">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-amber-500" /> {lang === 'en' ? 'Pass' : 'Cumple'}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 border border-rose-200 text-[11px] font-semibold text-rose-700">
                           <AlertTriangle className="h-3.5 w-3.5" /> {lang === 'en' ? 'Alert' : 'Alerta'}
                         </span>
                       )}
@@ -555,7 +555,7 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
                     <td className="py-3 px-2 text-center no-print">
                       <button
                         onClick={() => handleEliminarEnsayo(item.id)}
-                        className="p-1 rounded text-slate-400 hover:text-rose-600 transition"
+                        className="p-1 rounded text-zinc-400 hover:text-rose-600 transition"
                         title={lang === 'en' ? 'Delete test record' : 'Eliminar ensayo'}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -571,16 +571,16 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
 
       {/* MODAL PARA AGREGAR NUEVO ENSAYO */}
       {mostrarModalNuevo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm">
           <div className="w-full max-w-lg rounded-2xl steel-card p-5 sm:p-6 shadow-2xl">
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <FlaskConical className="h-5 w-5 text-slate-800" />
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-100">
+              <h3 className="text-base font-bold text-zinc-950 flex items-center gap-2">
+                <FlaskConical className="h-5 w-5 text-amber-500" />
                 {lang === 'en' ? 'Log New Cylinder Compression Test' : 'Registrar Nuevo Ensayo de Cilindro'}
               </h3>
               <button
                 onClick={() => setMostrarModalNuevo(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded"
+                className="text-zinc-400 hover:text-zinc-700 p-1 rounded"
                 aria-label={lang === 'en' ? 'Close' : 'Cerrar'}
               >
                 <X className="h-4 w-4" />
@@ -590,7 +590,7 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
             <form onSubmit={handleCrearEnsayo} className="space-y-3.5">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                     {lang === 'en' ? 'Pour Date' : 'Fecha de Vaciado'}
                   </label>
                   <input
@@ -598,17 +598,17 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
                     value={fechaVaciado}
                     onChange={(e) => setFechaVaciado(e.target.value)}
                     required
-                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs tabular-nums focus:border-amber-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                     {lang === 'en' ? 'Test Age' : 'Edad de Ensayo'}
                   </label>
                   <select
                     value={edadDias}
                     onChange={(e) => setEdadDias(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs focus:border-amber-500 focus:outline-none"
                   >
                     <option value="7">{lang === 'en' ? '7 Days (Early - min 65%)' : '7 Días (Temprana - min. 65%)'}</option>
                     <option value="14">{lang === 'en' ? '14 Days (Mid - min 80%)' : '14 Días (Intermedia - min. 80%)'}</option>
@@ -618,13 +618,13 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                   {lang === 'en' ? 'Structural Element Poured' : 'Elemento Estructural Vaciado'}
                 </label>
                 <select
                   value={elemento}
                   onChange={(e) => setElemento(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-800"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-semibold text-zinc-800 focus:border-amber-500 focus:outline-none"
                 >
                   {demoMode ? (
                     <>
@@ -662,7 +662,7 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                     {lang === 'en' ? 'Achieved Strength (PSI)' : 'Resistencia Obtenida (MPa)'}
                   </label>
                   <input
@@ -673,11 +673,11 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
                     onChange={(e) => setResistenciaInput(e.target.value)}
                     placeholder={lang === 'en' ? 'e.g. 3650' : 'Ej. 25.4'}
                     required
-                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-black text-slate-900"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-bold text-zinc-950 tabular-nums focus:border-amber-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                     {lang === 'en' ? 'Measured Slump' : 'Slump de Cono Medido'}
                   </label>
                   <input
@@ -685,25 +685,25 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
                     value={asentamiento}
                     onChange={(e) => setAsentamiento(e.target.value)}
                     placeholder='Ej. 5.5"'
-                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs tabular-nums focus:border-amber-500 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                   {lang === 'en' ? 'Testing Laboratory' : 'Laboratorio de Ensayo'}
                 </label>
                 <input
                   type="text"
                   value={laboratorio}
                   onChange={(e) => setLaboratorio(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs focus:border-amber-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                   {lang === 'en' ? 'Technical Observations' : 'Observaciones Técnicas'}
                 </label>
                 <textarea
@@ -711,21 +711,21 @@ export default function ModuloCalidadConcreto({ registros = [], proyectoActivo =
                   onChange={(e) => setObservaciones(e.target.value)}
                   rows={2}
                   placeholder={lang === 'en' ? 'e.g. Tested per ASTM C39. Type 1 cone fracture...' : 'Ej. Probeta ensayada bajo norma NTC 550. Fractura cónica bien conformada...'}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-xs focus:border-amber-500 focus:outline-none"
                 />
               </div>
 
-              <div className="pt-2 flex justify-end gap-2 border-t border-slate-100">
+              <div className="pt-2 flex justify-end gap-2 border-t border-zinc-100">
                 <button
                   type="button"
                   onClick={() => setMostrarModalNuevo(false)}
-                  className="px-3 py-1.5 text-xs rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50"
+                  className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-zinc-200 text-zinc-700 hover:bg-zinc-50"
                 >
                   {lang === 'en' ? 'Cancel' : 'Cancelar'}
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 text-xs font-bold rounded-lg steel-btn-primary text-white"
+                  className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-[#0A0A0A] hover:bg-amber-500 hover:text-zinc-950 text-white transition"
                 >
                   {lang === 'en' ? 'Save Cylinder Break' : 'Guardar Cilindro'}
                 </button>
